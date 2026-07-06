@@ -1,0 +1,54 @@
+/* WatchStage — centered single-column player with title above and
+   prev / source / next below. Mobile-first. */
+
+.c-stage {
+  /* narrower column so the natural 4:3 player is a sensible size and the
+     title / prev-next align with it */
+  max-width: 760px;
+  margin-inline: auto;
+  padding-block: var(--space-md);
+}
+
+.c-stage__head {
+  margin-bottom: var(--space-sm);
+}
+
+.c-stage__title {
+  font-size: clamp(1.5rem, 6vw, 2.1rem);
+  margin-top: var(--space-3xs);
+}
+
+.c-stage__meta {
+  margin-top: var(--space-2xs);
+}
+
+.c-stage__title-en {
+  color: var(--accent-2);
+}
+
+.c-stage__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.c-stage__source {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+}
+
+.c-stage__source:hover {
+  color: var(--accent);
+}
+
+/* On the narrowest screens the centred source label can crowd the buttons —
+   hide it there; the same link stays in the footer. */
+@media (max-width: 480px) {
+  .c-stage__source {
+    display: none;
+  }
+}

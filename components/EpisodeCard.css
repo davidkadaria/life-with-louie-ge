@@ -1,0 +1,187 @@
+/* EpisodeCard — poster thumb (whole frame) + caption, hover play overlay,
+   watch-progress bar, and a highlighted "now playing" state. Mobile-first. */
+
+.c-card {
+  display: block;
+  color: inherit;
+}
+
+.c-card__thumb {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  background: var(--video-bg);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.c-card:hover .c-card__thumb {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ---- hover overlay + centred play (non-current cards) ---- */
+.c-card__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(15, 10, 5, 0.46);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.c-card:hover .c-card__overlay,
+.c-card:focus-visible .c-card__overlay {
+  opacity: 1;
+}
+
+.c-card__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.7);
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.c-card:hover .c-card__play,
+.c-card:focus-visible .c-card__play {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.c-card__play::after {
+  content: "";
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border-style: solid;
+  border-width: 9px 0 9px 14px;
+  border-color: transparent transparent transparent #fff;
+}
+
+/* ---- duration chip ---- */
+.c-card__dur {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 3;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: rgba(15, 10, 5, 0.82);
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+/* ---- watch-progress bar (filled client-side by ProgressBars) ---- */
+.c-card__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  height: 4px;
+  background: rgba(15, 10, 5, 0.45);
+}
+
+.c-card__progress > i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.3s var(--ease);
+}
+
+/* ---- current (now playing): highlighted + not a link ---- */
+.c-card--current {
+  cursor: default;
+}
+
+.c-card--current .c-card__thumb {
+  box-shadow: 0 0 0 3px var(--accent), var(--shadow-md);
+}
+
+.c-card--current .c-card__num,
+.c-card--current .c-card__title {
+  color: var(--accent);
+}
+
+.c-card__now {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 800;
+  font-size: 0.66rem;
+}
+
+.c-card__now-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: c-card-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes c-card-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(255, 255, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+/* ---- caption ---- */
+.c-card__cap {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2xs);
+  margin-top: var(--space-2xs);
+}
+
+.c-card__num {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
+.c-card__title {
+  min-width: 0;
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.c-card__title-en {
+  display: block;
+  margin-top: 2px;
+  font-weight: 600;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+@media (min-width: 768px) {
+  .c-card__title {
+    font-size: 0.95rem;
+  }
+}

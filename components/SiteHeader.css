@@ -1,0 +1,86 @@
+/* SiteHeader — sticky top bar: wordmark (EN + KA) + theme toggle. Mobile-first. */
+
+.c-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: saturate(1.2) blur(8px);
+}
+
+.c-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-block: var(--space-2xs);
+}
+
+@media (min-width: 768px) {
+  .c-header__inner {
+    padding-block: var(--space-xs);
+  }
+}
+
+.c-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  color: inherit;
+}
+
+.c-brand:hover {
+  color: inherit;
+}
+
+.c-brand__logo {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--accent);
+  overflow: hidden;
+}
+
+.c-brand__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.c-brand__names {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.c-brand__en {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+}
+
+.c-brand__ka {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--accent-2);
+  margin-top: 3px;
+}
+
+@media (min-width: 768px) {
+  .c-brand__logo {
+    width: 42px;
+    height: 42px;
+    font-size: 1.5rem;
+  }
+
+  .c-brand__en {
+    font-size: 1.2rem;
+  }
+
+  .c-brand__ka {
+    font-size: 1.05rem;
+  }
+}

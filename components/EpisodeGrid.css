@@ -1,0 +1,37 @@
+/* EpisodeGrid — mobile-first responsive grid.
+   2 cols (base) → 3 cols (md 768) → 4 cols (lg 992). */
+
+.c-episode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: start;
+  gap: var(--space-md);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* Let columns stay equal width: without this, a long unbreakable Georgian title
+   forces its column wider (min-width:auto) and shrinks the sibling card's image. */
+.c-episode-grid > li {
+  min-width: 0;
+}
+
+@media (max-width: 400px) {
+  .c-episode-grid {
+    gap: var(--space-sm);
+  }
+}
+
+@media (min-width: 768px) {
+  .c-episode-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+  }
+}
+
+@media (min-width: 992px) {
+  .c-episode-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

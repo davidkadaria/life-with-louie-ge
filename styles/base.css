@@ -1,0 +1,173 @@
+/* =========================================================================
+   BASE — reset, design tokens, theming, root typography
+   Design language: "Cozy Cabin" (warm cream, amber + pine, rounded display)
+   ========================================================================= */
+
+/* ---- reset ------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- design tokens ----------------------------------------------------- */
+:root {
+  /* type */
+  --font-display: "ALK Rounded Mtav Med", Georgia, serif;
+  --font-body: "FiraGO", system-ui, sans-serif;
+
+  /* spacing scale (rem) */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.25rem;
+  --space-xl: 3.5rem;
+  --space-2xl: 5rem;
+
+  /* radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* layout */
+  --container: 1240px;
+
+  /* motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur: 0.22s;
+
+  /* ---- light theme (default) ---- */
+  --bg: #f4ead6;
+  --surface: #fbf5ea;
+  --surface-2: #f1e4cd;
+  --header-bg: rgba(248, 239, 222, 0.82);
+  --ink: #2c2118;
+  --ink-soft: #5a4a34;
+  --muted: #9a8a6c;
+  --line: #e4d4b8;
+  --accent: #c2762a;
+  --accent-strong: #a5611c;
+  --accent-ink: #ffffff;
+  --accent-2: #2c6b62;
+  --stripe-a: #e8d9bd;
+  --stripe-b: #ddccab;
+  --video-bg: #1c150e;
+  --shadow-sm: 0 3px 10px rgba(80, 50, 20, 0.1);
+  --shadow-md: 0 14px 36px rgba(70, 45, 18, 0.16);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #1f1812;
+  --surface: #2a2118;
+  --surface-2: #241d14;
+  --header-bg: rgba(26, 20, 14, 0.82);
+  --ink: #f1e7d6;
+  --ink-soft: #d8c9ad;
+  --muted: #b3a081;
+  --line: #3a2e22;
+  --accent: #d98a3d;
+  --accent-strong: #e79a4f;
+  --accent-ink: #211a13;
+  --accent-2: #4f9c92;
+  --stripe-a: #2c2418;
+  --stripe-b: #261f14;
+  --video-bg: #000000;
+  --shadow-sm: 0 3px 10px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+/* ---- root element ------------------------------------------------------ */
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ---- headings / prose -------------------------------------------------- */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: 0.01em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:where(a):hover {
+  color: var(--accent-strong);
+}

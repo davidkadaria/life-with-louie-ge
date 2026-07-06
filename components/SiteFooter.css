@@ -1,0 +1,18 @@
+/* SiteFooter — disclaimer + hosting credit. */
+
+.c-footer {
+  margin-top: var(--space-2xl);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.c-footer__inner {
+  padding-block: var(--space-md);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.c-footer__inner a {
+  border-bottom: 1px solid var(--line);
+}

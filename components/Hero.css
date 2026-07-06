@@ -1,0 +1,77 @@
+/* Hero — home intro + portrait key-art. Mobile-first: stacked → 2-col at lg. */
+
+.c-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  padding-block: var(--space-lg);
+}
+
+.c-hero__intro {
+  order: 2;
+}
+
+.c-hero__art {
+  order: 1;
+  max-width: 260px;
+  margin-inline: auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+}
+
+.c-hero__img {
+  width: 100%;
+  height: auto;
+}
+
+.c-hero__title {
+  font-size: clamp(2.2rem, 8vw, 3rem);
+  margin-block: var(--space-2xs) var(--space-sm);
+}
+
+.c-hero__title-ka {
+  display: block;
+  color: var(--accent-2);
+}
+
+.c-hero__lead {
+  max-width: 46ch;
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+.c-hero__actions {
+  margin-top: var(--space-md);
+}
+
+@media (min-width: 992px) {
+  .c-hero {
+    grid-template-columns: 360px 1.15fr;
+    align-items: center;
+    gap: var(--space-xl);
+    padding-block: var(--space-xl);
+  }
+
+  .c-hero__intro {
+    order: 2;
+    width: 100%;
+    justify-self: start;
+  }
+
+  .c-hero__art {
+    order: 1;
+    max-width: 340px;
+    margin-inline: 0;
+    justify-self: start;
+  }
+
+  .c-hero__title {
+    font-size: clamp(2.6rem, 4vw, 3.6rem);
+  }
+
+  .c-hero__lead {
+    font-size: 1.05rem;
+  }
+}

@@ -1,0 +1,49 @@
+/* =========================================================================
+   OBJECTS — reusable, skin-free layout primitives (OOCSS). Mobile-first.
+   Breakpoints (Bootstrap): sm 576 · md 768 · lg 992 · xl 1200 · xxl 1400
+   Prefix: o-
+   ========================================================================= */
+
+/* Centered page container */
+.o-container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--space-sm);
+}
+
+@media (min-width: 768px) {
+  .o-container {
+    padding-inline: var(--space-md);
+  }
+}
+
+/* Vertical rhythm: even spacing between flow children */
+.o-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--o-stack-gap, var(--space-md));
+}
+
+/* Horizontal group that wraps, with consistent gaps */
+.o-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--o-cluster-gap, var(--space-sm));
+}
+
+/* Fixed aspect-ratio box (child fills it) */
+.o-aspect {
+  position: relative;
+  aspect-ratio: var(--o-aspect-ratio, 16 / 9);
+  overflow: hidden;
+}
+
+.o-aspect > :where(img, video, iframe, picture, .o-aspect__fill) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* default for direct media; <picture> holds an <img> instead */
+}
