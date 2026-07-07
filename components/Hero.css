@@ -1,21 +1,32 @@
-/* Hero — home intro + portrait key-art. Mobile-first: stacked → 2-col at lg. */
+/* Hero — home intro framed in a warm "cabin" panel so the composition reads
+   intentional (no empty void). Mobile-first: stacked → 2-col at lg. */
 
 .c-hero {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-lg);
-  padding-block: var(--space-lg);
+  margin-block: var(--space-md) var(--space-lg);
+  padding: var(--space-lg) var(--space-md);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface);
+  /* faint cozy pinstripe texture, low-contrast so it reads as warmth not zebra */
+  background-image: repeating-linear-gradient(
+    115deg,
+    var(--stripe-a) 0 1px,
+    transparent 1px 16px
+  );
+  box-shadow: var(--shadow-sm);
 }
 
-.c-hero__intro {
-  order: 2;
+.c-hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  justify-items: center;
+  text-align: center;
 }
 
 .c-hero__art {
-  order: 1;
-  max-width: 260px;
-  margin-inline: auto;
-  border-radius: var(--radius-lg);
+  width: min(220px, 62vw);
+  border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--line);
   box-shadow: var(--shadow-md);
@@ -27,8 +38,8 @@
 }
 
 .c-hero__title {
-  font-size: clamp(2.2rem, 8vw, 3rem);
-  margin-block: var(--space-2xs) var(--space-sm);
+  font-size: clamp(2.1rem, 8vw, 3rem);
+  margin-block: var(--space-2xs) 0;
 }
 
 .c-hero__title-ka {
@@ -36,8 +47,38 @@
   color: var(--accent-2);
 }
 
+/* meta facts — divider rule above encodes "here's the season at a glance" */
+.c-hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2xs) var(--space-sm);
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--line);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.c-hero__facts > li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* dot separator between facts */
+.c-hero__facts > li:not(:first-child)::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
 .c-hero__lead {
-  max-width: 46ch;
+  max-width: 48ch;
+  margin-top: var(--space-sm);
   color: var(--ink-soft);
   font-size: 1rem;
 }
@@ -48,27 +89,36 @@
 
 @media (min-width: 992px) {
   .c-hero {
-    grid-template-columns: 360px 1.15fr;
-    align-items: center;
-    gap: var(--space-xl);
-    padding-block: var(--space-xl);
+    padding: var(--space-xl) var(--space-lg);
   }
 
-  .c-hero__intro {
-    order: 2;
-    width: 100%;
-    justify-self: start;
+  .c-hero__grid {
+    /* cap the content so the text column fills its track — no right-side void */
+    max-width: 840px;
+    margin-inline: auto;
+    grid-template-columns: 260px minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-xl);
+    justify-items: stretch;
+    text-align: left;
   }
 
   .c-hero__art {
-    order: 1;
-    max-width: 340px;
+    width: 100%;
+  }
+
+  .c-hero__facts,
+  .c-hero__lead {
+    justify-content: flex-start;
     margin-inline: 0;
-    justify-self: start;
+  }
+
+  .c-hero__facts {
+    justify-content: flex-start;
   }
 
   .c-hero__title {
-    font-size: clamp(2.6rem, 4vw, 3.6rem);
+    font-size: clamp(2.6rem, 3.6vw, 3.4rem);
   }
 
   .c-hero__lead {

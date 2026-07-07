@@ -2,9 +2,8 @@
    prev / source / next below. Mobile-first. */
 
 .c-stage {
-  /* narrower column so the natural 4:3 player is a sensible size and the
-     title / prev-next align with it */
-  max-width: 760px;
+  /* fill the container at every width so the player is a full-width box
+     (Player.css); the title / prev-next align to its edges */
   margin-inline: auto;
   padding-block: var(--space-md);
 }

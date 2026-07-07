@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { WatchStage } from "@/components/WatchStage";
-import { EpisodeGrid } from "@/components/EpisodeGrid";
+import { EpisodeStrip } from "@/components/EpisodeStrip";
 import { ProgressBars } from "@/components/ProgressBars";
 import {
   getSeries,
@@ -80,19 +81,13 @@ export default async function EpisodePage({
 
       <section id="episodes">
         <div className="c-section-head">
-          <h2 className="c-section-head__title">
-            სეზონი {series.season}{" "}
-            <span className="u-text-muted">
-              · {series.episodes.length} ეპიზოდი
-            </span>
-          </h2>
+          <h2 className="c-section-head__title">ყველა ეპიზოდი</h2>
+          <Link href="/#episodes" className="c-section-head__meta">
+            მთავარ გვერდზე →
+          </Link>
         </div>
         <ProgressBars />
-        <EpisodeGrid
-          episodes={series.episodes}
-          priorityCount={0}
-          currentNum={ep.num}
-        />
+        <EpisodeStrip episodes={series.episodes} currentNum={ep.num} />
       </section>
     </div>
   );

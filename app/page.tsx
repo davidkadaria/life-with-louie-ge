@@ -30,7 +30,7 @@ export default function HomePage() {
             სეზონი {series.season}{" "}
             <span className="u-text-muted">· {episodes.length} ეპიზოდი</span>
           </h2>
-          <span className="c-section-head__meta">1995–1996</span>
+          <span className="c-section-head__meta">{series.year_label}</span>
         </div>
         <EpisodeGrid episodes={episodes} />
       </section>

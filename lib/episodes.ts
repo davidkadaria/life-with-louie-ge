@@ -18,6 +18,7 @@ export interface SeriesData {
   series: string;
   series_ka: string;
   season: number;
+  year_label: string;
   site_url: string;
   note_en: string;
   note_ka: string;

@@ -31,6 +31,7 @@ export function WatchStage({ ep, series, prev, next }: WatchStageProps) {
           poster={posterPath(ep.poster, "still", "jpg")}
           title={`${ep.title_ka} — ${ep.title_en}`}
           progressKey={episodeHref(ep)}
+          thumbnails={`/thumbnails/${ep.poster}/thumbnails.vtt`}
         />
       </div>
 

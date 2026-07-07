@@ -24,6 +24,8 @@ export interface PlayerProps {
   title: string;
   /** episode URL path, used as the progress key (e.g. "/se-01/ep-02/") */
   progressKey: string;
+  /** WebVTT of scrubber-preview thumbnails (sprite `#xywh=` regions) */
+  thumbnails?: string;
 }
 
 /**
@@ -32,7 +34,7 @@ export interface PlayerProps {
  *  - per-episode resume position via our own progress store (so the home
  *    button + card progress bars can read it).
  */
-export function VideoPlayer({ src, poster, title, progressKey }: PlayerProps) {
+export function VideoPlayer({ src, poster, title, progressKey, thumbnails }: PlayerProps) {
   const player = useRef<MediaPlayerInstance>(null);
 
   useEffect(() => {
@@ -85,13 +87,15 @@ export function VideoPlayer({ src, poster, title, progressKey }: PlayerProps) {
       playsInline
       load="play"
       posterLoad="eager"
-      aspectRatio="4/3"
+      // No aspectRatio: the player element fills the full .c-player container (so
+      // the controls bar is full-width); the video CONTENT is letterboxed to its
+      // native ratio inside it via object-fit: contain (see Player.css).
       // Global prefs (volume, mute, rate, audio gain, captions/lang).
       storage="lwl-media"
     >
       <MediaProvider />
       <MediaPoster className="vds-poster" src={poster} alt={title} />
-      <DefaultVideoLayout icons={defaultLayoutIcons} />
+      <DefaultVideoLayout thumbnails={thumbnails} icons={defaultLayoutIcons} />
     </MediaPlayer>
   );
 }

@@ -1,11 +1,12 @@
-/* Player — the video's natural 4:3, centred.
-   The 4:3 box matches the video's aspect, so Vidstack setting the player aspect
-   to the video ratio on load causes no shift. On desktop a hard max-height keeps
-   it (and the prev/next row below) within the viewport — it can't overflow. */
+/* Player — a full-width container. The Vidstack player element FILLS the whole
+   container (so its controls bar is full-width); only the video CONTENT stays at
+   its native ratio, letterboxed/pillarboxed inside via object-fit: contain. */
 
 .c-player {
   position: relative;
-  aspect-ratio: 4 / 3;
+  width: 100%; /* full-width container */
+  /* reduced height, capped to the viewport */
+  height: min(calc(75vw - 36px), calc(100vh - 280px), 640px);
   margin-inline: auto;
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -14,30 +15,35 @@
   background: var(--video-bg);
 }
 
-/* Vidstack player fills the box; absolute positioning fully decouples its
-   intrinsic size from the box height (so it can never push the box taller). */
+/* tint Vidstack's default theme toward the site accent */
 .c-player__frame {
-  position: absolute;
-  inset: 0;
-
-  /* tint Vidstack's default theme toward the site accent */
   --media-brand: var(--accent);
   --video-brand: var(--accent);
 }
 
-/* contain never crops (box is 4:3 and media is 4:3, so it fills exactly;
-   any sub-pixel mismatch letterboxes instead of cropping). */
-.c-player__frame :where(video, .vds-poster) {
-  object-fit: contain;
+/* The player element fills the container (controls span the full width).
+   !important overrides Vidstack's own [data-media-player] aspect-ratio/position
+   theme rules, which otherwise force the player to 16:9. */
+.c-player .c-player__frame {
+  position: absolute !important;
+  inset: 0 !important;
+  aspect-ratio: auto !important;
+  width: auto !important;
+  height: auto !important;
 }
 
-@media (min-width: 992px) {
-  .c-player {
-    /* Cap the WIDTH from the viewport height so the 4:3 height always fits
-       (header + title + prev/next reserved). Capping width — not height — keeps
-       the box unambiguously 4:3 in every browser (aspect-ratio derives the
-       height), avoiding the browser-dependent max-height clamp that could make
-       the box wider than 4:3 and crop the picture. c-stage (760) caps the max. */
-    max-width: calc((100vh - 300px) * 4 / 3);
-  }
+/* Make Vidstack's provider fill the player too, then the video CONTENT
+   letterboxes to its native ratio (contain) — centred, never cropped. */
+.c-player__frame [data-media-provider] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.c-player__frame :where(video, .vds-poster) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }

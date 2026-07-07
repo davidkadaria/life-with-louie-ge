@@ -1,0 +1,71 @@
+/* EpisodeStrip — Embla carousel of every episode (drag + momentum + arrows).
+   Used on the watch page in place of the full grid. */
+
+.c-strip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.c-strip__viewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  /* room so the cards' hover lift + shadow aren't clipped by overflow:hidden */
+  padding-block: 10px;
+}
+
+.c-strip__container {
+  display: flex;
+  gap: var(--space-sm);
+  touch-action: pan-y; /* let Embla own horizontal drag; keep vertical page scroll */
+}
+
+.c-strip__slide {
+  flex: 0 0 clamp(132px, 42vw, 172px);
+  min-width: 0;
+}
+
+/* ---- arrow controls ---- */
+.c-strip__arrow {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur) var(--ease), background var(--dur) var(--ease),
+    color var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+
+.c-strip__arrow:not(:disabled):hover {
+  transform: translateY(-1px);
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
+}
+
+.c-strip__arrow:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+@media (min-width: 768px) {
+  .c-strip__container {
+    gap: var(--space-md);
+  }
+}
+
+/* On touch-first narrow screens, drop the arrows — swiping is the interaction —
+   and give the viewport the full width. */
+@media (max-width: 575px) {
+  .c-strip__arrow {
+    display: none;
+  }
+}
