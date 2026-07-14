@@ -31,18 +31,9 @@
 }
 
 .c-share__btn:hover {
-  color: #fff;
+  background: var(--accent);
+  color: var(--accent-ink);
   border-color: transparent;
-}
-
-.c-share__btn--facebook:hover {
-  background: #1877f2;
-}
-.c-share__btn--x:hover {
-  background: #000;
-}
-.c-share__btn--linkedin:hover {
-  background: #0a66c2;
 }
 
 .c-share__btn:focus-visible {
