@@ -1,0 +1,43 @@
+import type { DefaultLayoutTranslations } from "@vidstack/react/player/layouts/default";
+
+/**
+ * Georgian labels for the Vidstack default video layout (controls, menus,
+ * tooltips). Partial — any word left out falls back to Vidstack's English.
+ */
+export const kaPlayerTranslations: Partial<DefaultLayoutTranslations> = {
+  Play: "დაკვრა",
+  Pause: "პაუზა",
+  Replay: "თავიდან",
+  Mute: "ხმის გამორთვა",
+  Unmute: "ხმის ჩართვა",
+  Volume: "ხმა",
+  Settings: "პარამეტრები",
+  Audio: "აუდიო",
+  Captions: "სუბტიტრები",
+  "Closed-Captions On": "სუბტიტრები ჩართულია",
+  "Closed-Captions Off": "სუბტიტრები გამორთულია",
+  Chapters: "თავები",
+  Speed: "სიჩქარე",
+  Normal: "ჩვეულებრივი",
+  Quality: "ხარისხი",
+  Auto: "ავტომატური",
+  Default: "ნაგულისხმევი",
+  Off: "გამორთ.",
+  Playback: "დაკვრა",
+  Continue: "გაგრძელება",
+  Seek: "გადახვევა",
+  "Seek Forward": "წინ გადახვევა",
+  "Seek Backward": "უკან გადახვევა",
+  Fullscreen: "სრული ეკრანი",
+  "Enter Fullscreen": "სრულ ეკრანზე გადასვლა",
+  "Exit Fullscreen": "სრული ეკრანიდან გამოსვლა",
+  PiP: "მცურავი ფანჯარა",
+  "Enter PiP": "მცურავ ფანჯარაში",
+  "Exit PiP": "მცურავი ფანჯრიდან გამოსვლა",
+  Download: "ჩამოტვირთვა",
+  Accessibility: "ხელმისაწვდომობა",
+  LIVE: "პირდაპირი",
+  Connecting: "დაკავშირება…",
+  Connected: "დაკავშირებულია",
+  Disconnected: "გათიშულია",
+};
