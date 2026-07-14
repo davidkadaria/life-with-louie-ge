@@ -17,8 +17,17 @@ export function ProgressBars() {
         .querySelectorAll<HTMLElement>("[data-progress-key]")
         .forEach((card) => {
           const key = card.dataset.progressKey;
-          const bar = card.querySelector<HTMLElement>(".c-card__progress > i");
-          if (key && bar) bar.style.width = `${progressPct(map[key])}%`;
+          const wrap = card.querySelector<HTMLElement>(".c-card__progress");
+          const bar = wrap?.querySelector<HTMLElement>("i");
+          if (!key || !wrap || !bar) return;
+          const pct = progressPct(map[key]);
+          // only reveal the bar for episodes that have actually been watched
+          if (pct > 0) {
+            wrap.classList.add("is-watched");
+            bar.style.width = `${pct}%`;
+          } else {
+            wrap.classList.remove("is-watched");
+          }
         });
     };
     apply();

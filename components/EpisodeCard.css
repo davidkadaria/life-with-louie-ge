@@ -11,11 +11,10 @@
   border: 1px solid var(--line);
   box-shadow: var(--shadow-sm);
   background: var(--video-bg);
-  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  transition: box-shadow var(--dur) var(--ease);
 }
 
 .c-card:hover .c-card__thumb {
-  transform: translateY(-3px);
   box-shadow: var(--shadow-md);
 }
 
@@ -81,8 +80,9 @@
   font-weight: 700;
 }
 
-/* ---- watch-progress bar (filled client-side by ProgressBars) ---- */
+/* ---- watch-progress bar ---- hidden until ProgressBars marks it watched */
 .c-card__progress {
+  display: none;
   position: absolute;
   left: 0;
   right: 0;
@@ -90,6 +90,10 @@
   z-index: 3;
   height: 4px;
   background: rgba(15, 10, 5, 0.45);
+}
+
+.c-card__progress.is-watched {
+  display: block;
 }
 
 .c-card__progress > i {

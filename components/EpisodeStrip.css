@@ -45,7 +45,6 @@
 }
 
 .c-strip__arrow:not(:disabled):hover {
-  transform: translateY(-1px);
   background: var(--accent);
   color: var(--accent-ink);
   border-color: transparent;

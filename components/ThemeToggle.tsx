@@ -46,11 +46,39 @@ export function ThemeToggle() {
     <button
       type="button"
       className="c-theme"
+      data-theme={theme}
       onClick={toggle}
       aria-label={theme === "dark" ? "ნათელ თემაზე გადართვა" : "მუქ თემაზე გადართვა"}
+      title={theme === "dark" ? "ნათელი თემა" : "მუქი თემა"}
     >
-      <span className="c-theme__dot" aria-hidden="true" />
-      {theme === "dark" ? "მუქი" : "ნათელი"}
+      <span className="c-theme__icon" aria-hidden="true">
+        {/* sun (shown in light) */}
+        <svg className="c-theme__sun" viewBox="0 0 24 24" width="20" height="20">
+          <circle cx="12" cy="12" r="4.2" fill="currentColor" />
+          <g
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            className="c-theme__rays"
+          >
+            <line x1="12" y1="1.5" x2="12" y2="4" />
+            <line x1="12" y1="20" x2="12" y2="22.5" />
+            <line x1="1.5" y1="12" x2="4" y2="12" />
+            <line x1="20" y1="12" x2="22.5" y2="12" />
+            <line x1="4.2" y1="4.2" x2="6" y2="6" />
+            <line x1="18" y1="18" x2="19.8" y2="19.8" />
+            <line x1="19.8" y1="4.2" x2="18" y2="6" />
+            <line x1="6" y1="18" x2="4.2" y2="19.8" />
+          </g>
+        </svg>
+        {/* moon (shown in dark) */}
+        <svg className="c-theme__moon" viewBox="0 0 24 24" width="20" height="20">
+          <path
+            fill="currentColor"
+            d="M20.5 14.2A8.2 8.2 0 0 1 9.8 3.5a8.2 8.2 0 1 0 10.7 10.7Z"
+          />
+        </svg>
+      </span>
     </button>
   );
 }
