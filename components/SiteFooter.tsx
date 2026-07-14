@@ -12,7 +12,7 @@ export function SiteFooter() {
     <footer className="c-footer">
       <div className="o-container c-footer__inner">
         <div className="c-footer__main">
-          <p className="c-footer__title">Life with Louie — Georgian fan dub</p>
+          <p className="c-footer__title">Life with Louie — Georgian dub</p>
           <p className="c-footer__note">
             A non-commercial fan project. Not affiliated with, or endorsed by,
             the rights holders — no ownership is claimed over the original
