@@ -11,9 +11,6 @@ export function SiteHeader() {
           className="c-brand"
           aria-label="Life with Louie · ლუი ანდერსონი — მთავარი"
         >
-          <span className="c-brand__logo" aria-hidden="true">
-            <img src="/logo.png" alt="" width={42} height={42} />
-          </span>
           <span className="c-brand__names">
             <span className="c-brand__en">LIFE WITH LOUIE</span>
             <span className="c-brand__ka">ლუი ანდერსონი</span>

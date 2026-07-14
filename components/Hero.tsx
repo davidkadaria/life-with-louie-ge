@@ -12,6 +12,12 @@ const JPG = "/hero/hero-480.jpg 480w, /hero/hero-760.jpg 760w, /hero/hero-1000.j
 const SIZES = "(min-width: 992px) 300px, 60vw";
 
 export function Hero({ series }: HeroProps) {
+  const totalEpisodes = series.seasons.reduce(
+    (n, s) => n + s.episodes.length,
+    0
+  );
+  const firstEp = series.seasons[0].episodes[0];
+
   return (
     <section className="c-hero">
       <div className="c-hero__grid">
@@ -34,22 +40,19 @@ export function Hero({ series }: HeroProps) {
         </div>
 
         <div className="c-hero__intro">
-          <p className="c-tag">ქართული გახმოვანება · სეზონი {series.season}</p>
+          <p className="c-tag">ანიმაცია · {series.year_label}</p>
           <h1 className="c-hero__title">
-            LIFE WITH LOUIE
-            <span className="c-hero__title-ka">{series.series_ka}</span>
+            ლუის ბავშვობის თბილი ისტორიები, ქართულად
           </h1>
 
-          <ul className="c-hero__facts" role="list">
-            <li>{series.episodes.length} ეპიზოდი</li>
-            <li>{series.year_label}</li>
-            <li>ქართული დუბლი</li>
-          </ul>
+          <p className="c-hero__meta">
+            {series.seasons.length} სეზონი · {totalEpisodes} ეპიზოდი
+          </p>
 
           <p className="c-hero__lead">{series.note_ka}</p>
 
           <div className="c-hero__actions">
-            <WatchButton firstHref={episodeHref(series.episodes[0])} />
+            <WatchButton firstHref={episodeHref(firstEp)} />
           </div>
         </div>
       </div>

@@ -3,7 +3,7 @@
 .c-header {
   position: sticky;
   top: 0;
-  z-index: 30;
+  z-index: 100;
   background: var(--header-bg);
   border-bottom: 1px solid var(--line);
   backdrop-filter: saturate(1.2) blur(8px);
@@ -34,22 +34,6 @@
   color: inherit;
 }
 
-.c-brand__logo {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: var(--accent);
-  overflow: hidden;
-}
-
-.c-brand__logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
 .c-brand__names {
   display: flex;
   flex-direction: column;
@@ -70,12 +54,6 @@
 }
 
 @media (min-width: 768px) {
-  .c-brand__logo {
-    width: 42px;
-    height: 42px;
-    font-size: 1.5rem;
-  }
-
   .c-brand__en {
     font-size: 1.2rem;
   }

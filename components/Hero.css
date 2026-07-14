@@ -38,42 +38,19 @@
 }
 
 .c-hero__title {
-  font-size: clamp(2.1rem, 8vw, 3rem);
+  font-size: clamp(1.5rem, 4.6vw, 2.15rem);
+  line-height: 1.15;
   margin-block: var(--space-2xs) 0;
+  text-wrap: balance;
 }
 
-.c-hero__title-ka {
-  display: block;
+/* one quiet at-a-glance line — no border, no dots fighting the tagline */
+.c-hero__meta {
+  margin-top: var(--space-xs);
+  font-weight: 600;
+  font-size: 0.9rem;
   color: var(--accent-2);
-}
-
-/* meta facts — divider rule above encodes "here's the season at a glance" */
-.c-hero__facts {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2xs) var(--space-sm);
-  margin-top: var(--space-sm);
-  padding-top: var(--space-sm);
-  border-top: 1px solid var(--line);
-  font-weight: 700;
-  font-size: 0.85rem;
-  color: var(--ink-soft);
-}
-
-.c-hero__facts > li {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-}
-
-/* dot separator between facts */
-.c-hero__facts > li:not(:first-child)::before {
-  content: "";
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 
 .c-hero__lead {
