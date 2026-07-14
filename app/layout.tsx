@@ -10,6 +10,7 @@ import "@/styles/utilities.css";
 import { displayFont, bodyFont } from "@/lib/fonts";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { Analytics } from "@/components/Analytics";
 import { getSeries } from "@/lib/episodes";
 
 const series = getSeries();
@@ -45,6 +46,7 @@ export default function RootLayout({
     >
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <Analytics />
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
