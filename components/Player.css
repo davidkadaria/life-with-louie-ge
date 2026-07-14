@@ -47,3 +47,9 @@
   height: 100%;
   object-fit: contain;
 }
+
+/* The poster placeholder fills the WHOLE player box (no letterboxing) before
+   playback; the video itself stays `contain` so its picture is never cropped. */
+.c-player__frame .vds-poster {
+  object-fit: cover;
+}
