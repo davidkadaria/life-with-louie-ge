@@ -1,4 +1,4 @@
-/* SiteFooter — disclaimer + hosting credit. */
+/* SiteFooter — fan-project disclaimer, IA credit, year. */
 
 .c-footer {
   margin-top: var(--space-2xl);
@@ -7,12 +7,59 @@
 }
 
 .c-footer__inner {
-  padding-block: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding-block: var(--space-lg);
   font-size: 0.8rem;
-  font-weight: 600;
   color: var(--muted);
 }
 
-.c-footer__inner a {
+@media (min-width: 768px) {
+  .c-footer__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-xl);
+  }
+}
+
+.c-footer__title {
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-bottom: var(--space-3xs);
+}
+
+.c-footer__note {
+  max-width: 62ch;
+  line-height: 1.55;
+}
+
+.c-footer__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+@media (min-width: 768px) {
+  .c-footer__meta {
+    align-items: flex-end;
+    text-align: right;
+    flex-shrink: 0;
+  }
+}
+
+.c-footer__ia {
+  font-weight: 700;
+  color: var(--accent-2);
   border-bottom: 1px solid var(--line);
+}
+
+.c-footer__ia:hover {
+  color: var(--accent);
+}
+
+.c-footer__year {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
