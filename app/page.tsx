@@ -38,7 +38,6 @@ export default function HomePage() {
                   · {s.episodes.length} ეპიზოდი
                 </span>
               </h2>
-              <span className="c-section-head__meta">{s.year_label}</span>
             </div>
             <EpisodeGrid
               episodes={s.episodes}
@@ -47,13 +46,6 @@ export default function HomePage() {
           </section>
         ))}
       </div>
-
-      <section id="about" className="u-mt-lg" style={{ maxWidth: "60ch" }}>
-        <div className="c-section-head">
-          <h2 className="c-section-head__title">პროექტის შესახებ</h2>
-        </div>
-        <p className="u-text-muted">{series.note_ka}</p>
-      </section>
     </div>
   );
 }
