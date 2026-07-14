@@ -62,12 +62,14 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--space-sm);
+  flex-wrap: wrap;
+  gap: var(--space-3xs) var(--space-sm);
   margin-block: var(--space-lg) var(--space-md);
 }
 
 .c-section-head__title {
-  font-size: 1.4rem;
+  /* shrink on small screens so title + meta stay on one row */
+  font-size: clamp(1.1rem, 3.6vw, 1.4rem);
 }
 
 .c-section-head__meta {
