@@ -71,7 +71,7 @@
 
   .c-hero__grid {
     /* cap the content so the text column fills its track — no right-side void */
-    max-width: 840px;
+    /* max-width: 840px; */
     margin-inline: auto;
     grid-template-columns: 260px minmax(0, 1fr);
     align-items: center;
