@@ -48,7 +48,7 @@ const platforms = [
 export function ShareButtons({ url, title }: ShareButtonsProps) {
   return (
     <div className="c-share" role="group" aria-label="ეპიზოდის გაზიარება">
-      <span className="c-share__label">გააზიარე:</span>
+      <span className="c-share__label">გაზიარება:</span>
       {platforms.map((p) => (
         <a
           key={p.key}

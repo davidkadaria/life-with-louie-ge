@@ -47,14 +47,12 @@ export function WatchStage({ ep, shareUrl, prev, next }: WatchStageProps) {
   return (
     <section className="c-stage">
       <header className="c-stage__head">
-        <p className="c-tag">ახლა უყურებთ</p>
         <h1 className="c-stage__title">{ep.title_ka}</h1>
-        <p className="c-stage__meta c-meta">
-          <span className="c-stage__title-en">{ep.title_en}</span>
-          <span>სეზონი {ep.season}</span>
-          <span>ეპიზოდი {ep.num}</span>
-          <span>{ep.runtime_label}</span>
+        <p className="c-stage__title-en">{ep.title_en}</p>
+        <p className="c-stage__se">
+          სეზონი {ep.season}, ეპიზოდი {ep.num}
         </p>
+        <ShareButtons url={shareUrl} title={`${ep.title_ka} — ${ep.title_en}`} />
       </header>
 
       <div className="c-player">
@@ -79,8 +77,6 @@ export function WatchStage({ ep, shareUrl, prev, next }: WatchStageProps) {
         ) : (
           <span />
         )}
-
-        <ShareButtons url={shareUrl} title={`${ep.title_ka} — ${ep.title_en}`} />
 
         {next ? (
           <Link

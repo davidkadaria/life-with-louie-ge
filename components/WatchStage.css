@@ -8,21 +8,34 @@
   padding-block: var(--space-md);
 }
 
+/* heading rows: KA title, EN title, season/episode, share — stacked */
 .c-stage__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2xs);
   margin-bottom: var(--space-sm);
 }
 
 .c-stage__title {
-  font-size: clamp(1.5rem, 6vw, 2.1rem);
-  margin-top: var(--space-3xs);
-}
-
-.c-stage__meta {
-  margin-top: var(--space-2xs);
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  margin: 0;
 }
 
 .c-stage__title-en {
+  font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+  font-weight: 600;
   color: var(--accent-2);
+}
+
+.c-stage__se {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.c-stage__head .c-share {
+  margin-top: var(--space-3xs);
 }
 
 .c-stage__nav {
@@ -31,7 +44,6 @@
   justify-content: space-between;
   gap: var(--space-sm);
   margin-top: var(--space-md);
-  flex-wrap: wrap;
 }
 
 /* keep the arrow icon and label snug + vertically centred in the nav buttons */
@@ -41,20 +53,4 @@
 
 .c-stage__navbtn svg {
   display: block;
-}
-
-/* share cluster sits in the middle and grows to center between the buttons */
-.c-stage__nav .c-share {
-  order: 0;
-  margin-inline: auto;
-}
-
-/* On narrow screens, stack: prev/next on one row, share centred below. */
-@media (max-width: 560px) {
-  .c-stage__nav .c-share {
-    order: 1;
-    flex-basis: 100%;
-    justify-content: center;
-    margin-top: var(--space-2xs);
-  }
 }
