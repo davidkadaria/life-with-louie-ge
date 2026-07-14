@@ -23,15 +23,21 @@ const REPO = resolve(ROOT, "..");
 const bundled = resolve(REPO, ".tools");
 const FFMPEG = process.env.FFMPEG || (existsSync(join(bundled, "ffmpeg")) ? join(bundled, "ffmpeg") : "ffmpeg");
 const FFPROBE = process.env.FFPROBE || (existsSync(join(bundled, "ffprobe")) ? join(bundled, "ffprobe") : "ffprobe");
-const MASTERS_DIR = resolve(REPO, process.env.MASTERS_DIR || "Season 1 [Restored 1280x960]");
+// Optional single-folder override; otherwise each episode's season folder is
+// resolved from its season_slug ("se-02" -> "Season 2 [Restored 1280x960]").
+const MASTERS_OVERRIDE = process.env.MASTERS_DIR ? resolve(REPO, process.env.MASTERS_DIR) : null;
 
 const INTERVAL = Number(process.env.INTERVAL || 10);
 const COLS = 10;
 const TW = 160, TH = 120; // 4:3 thumb (masters are 4:3)
 
-const episodes = JSON.parse(
+const data = JSON.parse(
   execFileSync("node", ["-e", "process.stdout.write(require('fs').readFileSync('data/episodes.json','utf8'))"], { cwd: ROOT })
-).episodes;
+);
+// Multi-season shape ({ seasons: [{ episodes }] }); fall back to legacy flat { episodes }.
+const episodes = data.seasons
+  ? data.seasons.flatMap((s) => s.episodes)
+  : data.episodes;
 
 const pad = (n) => String(n).padStart(2, "0");
 const ts = (s) => {
@@ -40,22 +46,37 @@ const ts = (s) => {
   return `${pad(h)}:${pad(m)}:${sec}`;
 };
 
+function mastersDir(ep) {
+  if (MASTERS_OVERRIDE) return MASTERS_OVERRIDE;
+  const n = Number(ep.season_slug.replace("se-", ""));
+  return resolve(REPO, `Season ${n} [Restored 1280x960]`);
+}
+
 function findMaster(ep) {
   const sea = ep.season_slug.replace("se-", "");
   const tag = `S${sea}E${pad(ep.num)}`;
-  const hit = readdirSync(MASTERS_DIR).find(
+  const dir = mastersDir(ep);
+  if (!existsSync(dir)) return null;
+  const hit = readdirSync(dir).find(
     (f) => /\.(mp4|mkv|avi)$/i.test(f) && f.toUpperCase().includes(tag)
   );
-  return hit ? join(MASTERS_DIR, hit) : null;
+  return hit ? join(dir, hit) : null;
 }
+
+const FORCE = process.env.FORCE === "1";
 
 let ok = 0;
 for (const ep of episodes) {
+  const outDir = join(ROOT, "public", "thumbnails", ep.poster);
+  if (!FORCE && existsSync(join(outDir, "sprite.jpg")) && existsSync(join(outDir, "thumbnails.vtt"))) {
+    console.log(`· ${ep.poster}: exists — skipped (FORCE=1 to rebuild)`);
+    continue;
+  }
+
   const master = findMaster(ep);
   if (!master) { console.warn(`! no master for ep ${ep.num} (${ep.poster}) — skipped`); continue; }
 
   const dur = Number(execFileSync(FFPROBE, ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", master]).toString().trim());
-  const outDir = join(ROOT, "public", "thumbnails", ep.poster);
   const tmp = join(outDir, "_frames");
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(tmp, { recursive: true });

@@ -61,7 +61,7 @@ export function EpisodeStrip({ episodes, currentNum }: EpisodeStripProps) {
       <div className="c-strip__viewport" ref={emblaRef}>
         <div className="c-strip__container">
           {episodes.map((ep) => (
-            <div className="c-strip__slide" key={ep.num}>
+            <div className="c-strip__slide" key={`${ep.season_slug}-${ep.num}`}>
               <EpisodeCard episode={ep} current={ep.num === currentNum} />
             </div>
           ))}

@@ -17,7 +17,7 @@ export function EpisodeGrid({
   return (
     <ul role="list" className="c-episode-grid">
       {episodes.map((ep, i) => (
-        <li key={ep.num}>
+        <li key={`${ep.season_slug}-${ep.num}`}>
           <EpisodeCard
             episode={ep}
             priority={i < priorityCount}

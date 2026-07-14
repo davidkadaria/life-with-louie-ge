@@ -24,16 +24,29 @@ export default function HomePage() {
       <ProgressBars />
       <Hero series={series} />
 
-      <section id="episodes">
-        <div className="c-section-head">
-          <h2 className="c-section-head__title">
-            სეზონი {series.season}{" "}
-            <span className="u-text-muted">· {episodes.length} ეპიზოდი</span>
-          </h2>
-          <span className="c-section-head__meta">{series.year_label}</span>
-        </div>
-        <EpisodeGrid episodes={episodes} />
-      </section>
+      <div id="episodes">
+        {series.seasons.map((s, si) => (
+          <section
+            key={s.season}
+            id={`se-${String(s.season).padStart(2, "0")}`}
+            className={si > 0 ? "u-mt-lg" : undefined}
+          >
+            <div className="c-section-head">
+              <h2 className="c-section-head__title">
+                სეზონი {s.season}{" "}
+                <span className="u-text-muted">
+                  · {s.episodes.length} ეპიზოდი
+                </span>
+              </h2>
+              <span className="c-section-head__meta">{s.year_label}</span>
+            </div>
+            <EpisodeGrid
+              episodes={s.episodes}
+              priorityCount={si === 0 ? 4 : 0}
+            />
+          </section>
+        ))}
+      </div>
 
       <section id="about" className="u-mt-lg" style={{ maxWidth: "60ch" }}>
         <div className="c-section-head">
