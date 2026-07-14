@@ -7,7 +7,7 @@ interface ShareButtonsProps {
   title: string;
 }
 
-// Brand glyphs from Font Awesome Free 7 (CC BY 4.0 — https://fontawesome.com/license/free)
+// Brand glyphs from Font Awesome Free 7 (CC BY 4.0 - https://fontawesome.com/license/free)
 const ICONS = {
   facebook: (
     <path d="M240 363.3L240 576L356 576L356 363.3L442.5 363.3L460.5 265.5L356 265.5L356 230.9C356 179.2 376.3 159.4 428.7 159.4C445 159.4 458.1 159.8 465.7 160.6L465.7 71.9C451.4 68 416.4 64 396.2 64C289.3 64 240 114.5 240 223.4L240 265.5L174 265.5L174 363.3L240 363.3z" />

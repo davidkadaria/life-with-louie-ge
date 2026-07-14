@@ -52,14 +52,14 @@ export function WatchStage({ ep, shareUrl, prev, next }: WatchStageProps) {
         <p className="c-stage__se">
           სეზონი {ep.season}, ეპიზოდი {ep.num}
         </p>
-        <ShareButtons url={shareUrl} title={`${ep.title_ka} — ${ep.title_en}`} />
+        <ShareButtons url={shareUrl} title={`${ep.title_ka} - ${ep.title_en}`} />
       </header>
 
       <div className="c-player">
         <Player
           src={ep.video}
           poster={posterPath(ep.poster, "still", "jpg")}
-          title={`${ep.title_ka} — ${ep.title_en}`}
+          title={`${ep.title_ka} - ${ep.title_en}`}
           progressKey={episodeHref(ep)}
           duration={ep.runtime}
           thumbnails={`/thumbnails/${ep.poster}/thumbnails.vtt`}

@@ -13,7 +13,7 @@ interface EpisodeStripProps {
 }
 
 /**
- * Embla-powered strip of every episode — the compact "all episodes" affordance on
+ * Embla-powered strip of every episode - the compact "all episodes" affordance on
  * the watch page (the full grid lives on the home page). Drag/swipe + momentum,
  * arrow controls, and it opens on the current episode.
  */

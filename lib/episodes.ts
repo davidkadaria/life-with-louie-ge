@@ -31,7 +31,7 @@ export interface SeriesData {
   seasons: Season[];
 }
 
-/** Raw JSON shape — episodes carry no `season` field; we attach it here. */
+/** Raw JSON shape - episodes carry no `season` field; we attach it here. */
 interface RawSeason {
   season: number;
   year_label: string;
@@ -49,7 +49,7 @@ const seasons: Season[] = raw.seasons.map((s) => ({
   episodes: s.episodes.map((e) => ({ ...e, season: s.season })),
 }));
 
-// Flat, chronological (season then episode) — the canonical ordering.
+// Flat, chronological (season then episode) - the canonical ordering.
 const flat: Episode[] = seasons.flatMap((s) => s.episodes);
 
 const series: SeriesData = { ...raw, seasons };

@@ -2,7 +2,7 @@ import type { MediaStorage } from "@vidstack/react";
 import { readProgress, saveProgress } from "@/lib/progress";
 
 /**
- * A Vidstack `MediaStorage` that IS our progress store — the player saves and
+ * A Vidstack `MediaStorage` that IS our progress store - the player saves and
  * resumes playback position through this (its own default mechanism), writing to
  * the same `lwl-progress` map the episode cards + home button read. No separate
  * time-update listeners; the player is the single source of truth.

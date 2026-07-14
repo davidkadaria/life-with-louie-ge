@@ -36,8 +36,8 @@ export async function generateMetadata({
   if (!ep) return {};
 
   const canonical = `/${ep.season_slug}/${ep.episode_slug}/`;
-  const title = `S0${ep.season}E${String(ep.num).padStart(2, "0")} — ${ep.title_ka}`;
-  const description = `${ep.title_ka} · ${ep.title_en} — Life with Louie (ლუი ანდერსონი), სეზონი ${ep.season}, ეპიზოდი ${ep.num}. ${series.note_ka}`;
+  const title = `S0${ep.season}E${String(ep.num).padStart(2, "0")} - ${ep.title_ka}`;
+  const description = `${ep.title_ka} · ${ep.title_en} - Life with Louie (ლუი ანდერსონი), სეზონი ${ep.season}, ეპიზოდი ${ep.num}. ${series.note_ka}`;
 
   return {
     title,

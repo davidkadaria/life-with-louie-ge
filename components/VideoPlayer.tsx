@@ -22,7 +22,7 @@ import { kaPlayerTranslations } from "@/lib/playerI18n";
 export interface PlayerProps {
   src: string;
   poster: string;
-  /** label for the poster/aria only — NOT shown in the control bar */
+  /** label for the poster/aria only - NOT shown in the control bar */
   title: string;
   /** episode URL path, used as the progress key (e.g. "/se-01/ep-02/") */
   progressKey: string;
@@ -36,7 +36,7 @@ export interface PlayerProps {
  * Vidstack implementation. Rendered client-only (see Player.tsx). Playback
  * position (resume) and global prefs are persisted by the player itself through
  * `createEpisodeStorage`, which writes to the same `lwl-progress` store the
- * cards + home button read — so there are no separate tracking listeners here.
+ * cards + home button read - so there are no separate tracking listeners here.
  */
 export function VideoPlayer({
   src,

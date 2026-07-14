@@ -1,5 +1,5 @@
 /* =========================================================================
-   ELEMENTS — small shared UI atoms used across components. Mobile-first.
+   ELEMENTS - small shared UI atoms used across components. Mobile-first.
    Prefix: c- (BEM blocks that are too small to warrant their own file)
    ========================================================================= */
 
@@ -80,7 +80,7 @@
 
 /* ---- poster image ------------------------------------------------------ */
 /* <picture> fill wrapper; the inner <img> shows the WHOLE frame, centered
-   (contain) — never cropped. */
+   (contain) - never cropped. */
 .c-poster {
   display: block;
   background: var(--video-bg);

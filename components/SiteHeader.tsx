@@ -9,7 +9,7 @@ export function SiteHeader() {
         <Link
           href="/"
           className="c-brand"
-          aria-label="Life with Louie · ლუი ანდერსონი — მთავარი"
+          aria-label="Life with Louie · ლუი ანდერსონი - მთავარი"
         >
           <span className="c-brand__names">
             <span className="c-brand__en">LIFE WITH LOUIE</span>

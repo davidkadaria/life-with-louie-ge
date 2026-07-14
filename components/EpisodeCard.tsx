@@ -6,7 +6,7 @@ import "./EpisodeCard.css";
 interface EpisodeCardProps {
   episode: Episode;
   priority?: boolean;
-  /** the episode currently playing — highlighted and not a link */
+  /** the episode currently playing - highlighted and not a link */
   current?: boolean;
 }
 
@@ -26,7 +26,7 @@ export function EpisodeCard({
       <Poster
         base={episode.poster}
         variant="card"
-        alt={`${episode.title_ka} — ${episode.title_en}`}
+        alt={`${episode.title_ka} - ${episode.title_en}`}
         sizes="(min-width: 992px) 25vw, (min-width: 768px) 33vw, 50vw"
         priority={priority}
         className="o-aspect__fill c-poster"

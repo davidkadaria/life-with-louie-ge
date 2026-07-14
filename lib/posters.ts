@@ -1,5 +1,5 @@
 /**
- * Poster variant catalogue — the single source of truth for the responsive
+ * Poster variant catalogue - the single source of truth for the responsive
  * image set derived from each episode master.
  *
  * IMPORTANT: keep this in sync with scripts/poster-variants.mjs, which the

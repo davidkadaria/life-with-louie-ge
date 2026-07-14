@@ -40,7 +40,7 @@ async function emit(input, base, name, spec) {
   }
 }
 
-// The home hero key-art (media/hero.png) — its own portrait responsive set.
+// The home hero key-art (media/hero.png) - its own portrait responsive set.
 const HERO_SRC = join(__dirname, "..", "media", "hero.png");
 const HERO_OUT = join(__dirname, "..", "public", "hero");
 const HERO_WIDTHS = [480, 760, 1000];
@@ -48,7 +48,7 @@ const HERO_WIDTHS = [480, 760, 1000];
 async function buildHero() {
   if (!existsSync(HERO_SRC)) return;
   if (!FORCE && existsSync(HERO_OUT)) {
-    console.log("[build-images] hero — skipped (exists)");
+    console.log("[build-images] hero - skipped (exists)");
     return;
   }
   mkdirSync(HERO_OUT, { recursive: true });
@@ -93,7 +93,7 @@ async function main() {
     built++;
     console.log(`[build-images] ${base} -> ${Object.keys(POSTER_VARIANTS).length} variants`);
   }
-  console.log(`[build-images] done — built ${built}, skipped ${skipped} (FORCE=1 to rebuild all)`);
+  console.log(`[build-images] done - built ${built}, skipped ${skipped} (FORCE=1 to rebuild all)`);
 }
 
 main().catch((err) => {

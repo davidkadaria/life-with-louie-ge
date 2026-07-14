@@ -2,7 +2,7 @@ import type { DefaultLayoutTranslations } from "@vidstack/react/player/layouts/d
 
 /**
  * Georgian labels for the Vidstack default video layout (controls, menus,
- * tooltips). Partial — any word left out falls back to Vidstack's English.
+ * tooltips). Partial - any word left out falls back to Vidstack's English.
  */
 export const kaPlayerTranslations: Partial<DefaultLayoutTranslations> = {
   Play: "დაკვრა",

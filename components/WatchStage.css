@@ -1,4 +1,4 @@
-/* WatchStage — centered single-column player with title above and
+/* WatchStage - centered single-column player with title above and
    prev / source / next below. Mobile-first. */
 
 .c-stage {
@@ -8,7 +8,7 @@
   padding-block: var(--space-md);
 }
 
-/* heading rows: KA title, EN title, season/episode, share — stacked */
+/* heading rows: KA title, EN title, season/episode, share - stacked */
 .c-stage__head {
   display: flex;
   flex-direction: column;

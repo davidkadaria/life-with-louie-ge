@@ -1,4 +1,4 @@
-/* Hero — home intro framed in a warm "cabin" panel so the composition reads
+/* Hero - home intro framed in a warm "cabin" panel so the composition reads
    intentional (no empty void). Mobile-first: stacked → 2-col at lg. */
 
 .c-hero {
@@ -44,7 +44,7 @@
   text-wrap: balance;
 }
 
-/* one quiet at-a-glance line — no border, no dots fighting the tagline */
+/* one quiet at-a-glance line - no border, no dots fighting the tagline */
 .c-hero__meta {
   margin-top: var(--space-xs);
   font-weight: 600;
@@ -70,7 +70,7 @@
   }
 
   .c-hero__grid {
-    /* cap the content so the text column fills its track — no right-side void */
+    /* cap the content so the text column fills its track - no right-side void */
     /* max-width: 840px; */
     margin-inline: auto;
     grid-template-columns: 260px minmax(0, 1fr);

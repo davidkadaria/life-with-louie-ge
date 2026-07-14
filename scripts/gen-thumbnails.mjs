@@ -1,6 +1,6 @@
 // Generate scrubber-preview thumbnails (sprite sheet + WebVTT) per episode.
 //
-// LOCAL dev tool — needs ffmpeg/ffprobe and the local restored masters. NOT part
+// LOCAL dev tool - needs ffmpeg/ffprobe and the local restored masters. NOT part
 // of the Vercel build (ffmpeg isn't available there); the output under
 // public/thumbnails/ is committed to the repo and served statically.
 //
@@ -69,12 +69,12 @@ let ok = 0;
 for (const ep of episodes) {
   const outDir = join(ROOT, "public", "thumbnails", ep.poster);
   if (!FORCE && existsSync(join(outDir, "sprite.jpg")) && existsSync(join(outDir, "thumbnails.vtt"))) {
-    console.log(`· ${ep.poster}: exists — skipped (FORCE=1 to rebuild)`);
+    console.log(`· ${ep.poster}: exists - skipped (FORCE=1 to rebuild)`);
     continue;
   }
 
   const master = findMaster(ep);
-  if (!master) { console.warn(`! no master for ep ${ep.num} (${ep.poster}) — skipped`); continue; }
+  if (!master) { console.warn(`! no master for ep ${ep.num} (${ep.poster}) - skipped`); continue; }
 
   const dur = Number(execFileSync(FFPROBE, ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", master]).toString().trim());
   const tmp = join(outDir, "_frames");

@@ -32,7 +32,7 @@ export function Hero({ series }: HeroProps) {
               sizes={SIZES}
               width={1000}
               height={1500}
-              alt="Life with Louie — ლუი ანდერსონი"
+              alt="Life with Louie - ლუი ანდერსონი"
               loading="eager"
               fetchPriority="high"
             />

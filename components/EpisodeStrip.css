@@ -1,4 +1,4 @@
-/* EpisodeStrip — Embla carousel of every episode (drag + momentum + arrows).
+/* EpisodeStrip - Embla carousel of every episode (drag + momentum + arrows).
    Used on the watch page in place of the full grid. */
 
 .c-strip {
@@ -61,7 +61,7 @@
   }
 }
 
-/* On touch-first narrow screens, drop the arrows — swiping is the interaction —
+/* On touch-first narrow screens, drop the arrows - swiping is the interaction -
    and give the viewport the full width. */
 @media (max-width: 575px) {
   .c-strip__arrow {

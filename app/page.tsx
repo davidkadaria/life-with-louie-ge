@@ -11,7 +11,7 @@ const episodes = getEpisodes();
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Life with Louie — ლუი ანდერსონი ქართულად",
+    title: "Life with Louie - ლუი ანდერსონი ქართულად",
     description: series.note_ka,
     url: "/",
     images: [posterPath(episodes[0].poster, "og", "jpg")],

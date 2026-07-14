@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-// Global foundation stylesheets — imported once here, in cascade order.
+// Global foundation stylesheets - imported once here, in cascade order.
 // Component styles live next to each component (imported by the component).
 import "@/styles/base.css";
 import "@/styles/objects.css";
@@ -18,7 +18,7 @@ const series = getSeries();
 export const metadata: Metadata = {
   metadataBase: new URL(series.site_url),
   title: {
-    default: "Life with Louie — ლუი ანდერსონი ქართულად",
+    default: "Life with Louie - ლუი ანდერსონი ქართულად",
     template: "%s · Life with Louie",
   },
   description: series.note_ka,
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-// Applies the persisted (or system) theme before first paint — no flash.
+// Applies the persisted (or system) theme before first paint - no flash.
 const themeScript = `(function(){try{var t=localStorage.getItem('lwl-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){}})();`;
 
 export default function RootLayout({

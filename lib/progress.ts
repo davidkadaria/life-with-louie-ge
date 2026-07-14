@@ -4,8 +4,8 @@
  * to navigation and to each card's data attribute.
  *
  * Powers: resume playback, the home "keep/start watching" button, and the
- * progress bar on each episode card. (Global player prefs — volume, rate,
- * captions — are handled separately by Vidstack's own `storage`.)
+ * progress bar on each episode card. (Global player prefs - volume, rate,
+ * captions - are handled separately by Vidstack's own `storage`.)
  */
 export interface EpProgress {
   t: number; // seconds watched

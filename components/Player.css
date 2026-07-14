@@ -1,4 +1,4 @@
-/* Player — a full-width container. The Vidstack player element FILLS the whole
+/* Player - a full-width container. The Vidstack player element FILLS the whole
    container (so its controls bar is full-width); only the video CONTENT stays at
    its native ratio, letterboxed/pillarboxed inside via object-fit: contain. */
 
@@ -33,7 +33,7 @@
 }
 
 /* Make Vidstack's provider fill the player too, then the video CONTENT
-   letterboxes to its native ratio (contain) — centred, never cropped. */
+   letterboxes to its native ratio (contain) - centred, never cropped. */
 .c-player__frame [data-media-provider] {
   position: absolute;
   inset: 0;

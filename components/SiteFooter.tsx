@@ -1,6 +1,6 @@
 import "./SiteFooter.css";
 
-// Project start year — the footer shows "2026", then "2026–<current>" in later
+// Project start year - the footer shows "2026", then "2026–<current>" in later
 // years. Evaluated at build time (static export), so it updates on each deploy.
 const START_YEAR = 2026;
 
@@ -12,10 +12,10 @@ export function SiteFooter() {
     <footer className="c-footer">
       <div className="o-container c-footer__inner">
         <div className="c-footer__main">
-          <p className="c-footer__title">Life with Louie — Georgian dub</p>
+          <p className="c-footer__title">Life with Louie - Georgian dub</p>
           <p className="c-footer__note">
             A non-commercial fan project. Not affiliated with, or endorsed by,
-            the rights holders — no ownership is claimed over the original
+            the rights holders - no ownership is claimed over the original
             characters, audio, or video.
           </p>
         </div>
