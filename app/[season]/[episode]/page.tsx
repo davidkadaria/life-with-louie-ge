@@ -7,6 +7,7 @@ import { EpisodeStrip } from "@/components/EpisodeStrip";
 import { ProgressBars } from "@/components/ProgressBars";
 import {
   getSeries,
+  getSeason,
   getEpisodes,
   getEpisode,
   getNeighbours,
@@ -35,8 +36,8 @@ export async function generateMetadata({
   if (!ep) return {};
 
   const canonical = `/${ep.season_slug}/${ep.episode_slug}/`;
-  const title = `S0${series.season}E${String(ep.num).padStart(2, "0")} — ${ep.title_ka}`;
-  const description = `${ep.title_ka} · ${ep.title_en} — Life with Louie (ლუი ანდერსონი), სეზონი ${series.season}, ეპიზოდი ${ep.num}. ${series.note_ka}`;
+  const title = `S0${ep.season}E${String(ep.num).padStart(2, "0")} — ${ep.title_ka}`;
+  const description = `${ep.title_ka} · ${ep.title_en} — Life with Louie (ლუი ანდერსონი), სეზონი ${ep.season}, ეპიზოდი ${ep.num}. ${series.note_ka}`;
 
   return {
     title,
@@ -69,6 +70,7 @@ export default async function EpisodePage({
 
   const { prev, next } = getNeighbours(ep);
   const jsonLd = videoJsonLd(ep, series);
+  const shareUrl = `${series.site_url}/${ep.season_slug}/${ep.episode_slug}/`;
 
   return (
     <div className="o-container">
@@ -77,17 +79,23 @@ export default async function EpisodePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <WatchStage ep={ep} series={series} prev={prev} next={next} />
+      <WatchStage ep={ep} shareUrl={shareUrl} prev={prev} next={next} />
 
       <section id="episodes">
         <div className="c-section-head">
-          <h2 className="c-section-head__title">ყველა ეპიზოდი</h2>
+          <h2 className="c-section-head__title">
+            სეზონი {ep.season}{" "}
+            <span className="u-text-muted">· ეპიზოდები</span>
+          </h2>
           <Link href="/#episodes" className="c-section-head__meta">
-            მთავარ გვერდზე →
+            ყველა სეზონი →
           </Link>
         </div>
         <ProgressBars />
-        <EpisodeStrip episodes={series.episodes} currentNum={ep.num} />
+        <EpisodeStrip
+          episodes={getSeason(ep.season)?.episodes ?? []}
+          currentNum={ep.num}
+        />
       </section>
     </div>
   );

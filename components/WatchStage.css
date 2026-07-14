@@ -31,23 +31,30 @@
   justify-content: space-between;
   gap: var(--space-sm);
   margin-top: var(--space-md);
+  flex-wrap: wrap;
 }
 
-.c-stage__source {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--muted);
-  text-align: center;
+/* keep the arrow icon and label snug + vertically centred in the nav buttons */
+.c-stage__navbtn {
+  gap: var(--space-3xs);
 }
 
-.c-stage__source:hover {
-  color: var(--accent);
+.c-stage__navbtn svg {
+  display: block;
 }
 
-/* On the narrowest screens the centred source label can crowd the buttons —
-   hide it there; the same link stays in the footer. */
-@media (max-width: 480px) {
-  .c-stage__source {
-    display: none;
+/* share cluster sits in the middle and grows to center between the buttons */
+.c-stage__nav .c-share {
+  order: 0;
+  margin-inline: auto;
+}
+
+/* On narrow screens, stack: prev/next on one row, share centred below. */
+@media (max-width: 560px) {
+  .c-stage__nav .c-share {
+    order: 1;
+    flex-basis: 100%;
+    justify-content: center;
+    margin-top: var(--space-2xs);
   }
 }
