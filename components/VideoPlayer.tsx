@@ -21,6 +21,17 @@ import {
 const SeekBackwardIcon = defaultLayoutIcons.SeekButton.Backward;
 const SeekForwardIcon = defaultLayoutIcons.SeekButton.Forward;
 
+const seekBackButton = (
+  <SeekButton className="vds-button" seconds={-10} aria-label="10 წამით უკან">
+    <SeekBackwardIcon className="vds-icon" />
+  </SeekButton>
+);
+const seekForwardButton = (
+  <SeekButton className="vds-button" seconds={10} aria-label="10 წამით წინ">
+    <SeekForwardIcon className="vds-icon" />
+  </SeekButton>
+);
+
 import { createEpisodeStorage } from "@/lib/mediaStorage";
 import { kaPlayerTranslations } from "@/lib/playerI18n";
 
@@ -80,28 +91,22 @@ export function VideoPlayer({
         // Audio "boost"/gain slider isn't useful here - hide it.
         noAudioGain
         seekStep={10}
-        // The default layout ships no skip buttons in either layout, so add
-        // ±10s seek buttons side by side, right after the play/pause button.
-        // Top-level slots apply to both the large and small (touch) layouts.
+        // The default layout ships no skip buttons, so add ±10s seek buttons.
+        // Desktop: both after the play button. Mobile: play/pause stays BETWEEN
+        // them (cleaner on the narrow centred row).
         slots={{
-          afterPlayButton: (
-            <>
-              <SeekButton
-                className="vds-button"
-                seconds={-10}
-                aria-label="10 წამით უკან"
-              >
-                <SeekBackwardIcon className="vds-icon" />
-              </SeekButton>
-              <SeekButton
-                className="vds-button"
-                seconds={10}
-                aria-label="10 წამით წინ"
-              >
-                <SeekForwardIcon className="vds-icon" />
-              </SeekButton>
-            </>
-          ),
+          largeLayout: {
+            afterPlayButton: (
+              <>
+                {seekBackButton}
+                {seekForwardButton}
+              </>
+            ),
+          },
+          smallLayout: {
+            beforePlayButton: seekBackButton,
+            afterPlayButton: seekForwardButton,
+          },
         }}
       />
     </MediaPlayer>
