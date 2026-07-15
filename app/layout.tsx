@@ -32,6 +32,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", images: ["/og-twitter.jpg"] },
   robots: { index: true, follow: true },
+  verification: { google: "rPSi1dcjtPwMoj3wBXSyObVvdGEE2bXTlBvBx4sA9Bo" },
 };
 
 // Browser UI (address bar) colour, matched to the page background per theme.
