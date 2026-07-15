@@ -24,7 +24,7 @@ export function WatchButton({ firstHref }: { firstHref: string }) {
   const href = recent ?? firstHref;
   return (
     <Link href={href} className="c-btn c-btn--accent">
-      {recent ? "ყურების გაგრძელება" : "ყურების დაწყება"}
+      {recent ? "განაგრძე ყურება" : "დაიწყე ყურება"}
     </Link>
   );
 }
