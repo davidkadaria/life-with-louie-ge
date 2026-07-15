@@ -9,12 +9,17 @@ import {
   MediaPlayer,
   MediaProvider,
   Poster as MediaPoster,
+  SeekButton,
   type MediaPlayerInstance,
 } from "@vidstack/react";
 import {
   DefaultVideoLayout,
   defaultLayoutIcons,
 } from "@vidstack/react/player/layouts/default";
+
+// Reuse the layout's own seek arrows (avoids a separate media-icons dependency).
+const SeekBackwardIcon = defaultLayoutIcons.SeekButton.Backward;
+const SeekForwardIcon = defaultLayoutIcons.SeekButton.Forward;
 
 import { createEpisodeStorage } from "@/lib/mediaStorage";
 import { kaPlayerTranslations } from "@/lib/playerI18n";
@@ -72,6 +77,32 @@ export function VideoPlayer({
         thumbnails={thumbnails}
         icons={defaultLayoutIcons}
         translations={kaPlayerTranslations}
+        // Audio "boost"/gain slider isn't useful here - hide it.
+        noAudioGain
+        seekStep={10}
+        // The default layout ships no skip buttons in either layout, so add
+        // ±10s seek buttons side by side, right after the play/pause button.
+        // Top-level slots apply to both the large and small (touch) layouts.
+        slots={{
+          afterPlayButton: (
+            <>
+              <SeekButton
+                className="vds-button"
+                seconds={-10}
+                aria-label="10 წამით უკან"
+              >
+                <SeekBackwardIcon className="vds-icon" />
+              </SeekButton>
+              <SeekButton
+                className="vds-button"
+                seconds={10}
+                aria-label="10 წამით წინ"
+              >
+                <SeekForwardIcon className="vds-icon" />
+              </SeekButton>
+            </>
+          ),
+        }}
       />
     </MediaPlayer>
   );
