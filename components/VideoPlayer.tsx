@@ -22,12 +22,12 @@ const SeekBackwardIcon = defaultLayoutIcons.SeekButton.Backward;
 const SeekForwardIcon = defaultLayoutIcons.SeekButton.Forward;
 
 const seekBackButton = (
-  <SeekButton className="vds-button" seconds={-10} aria-label="10 წამით უკან">
+  <SeekButton className="vds-button c-player__seek" seconds={-10} aria-label="10 წამით უკან">
     <SeekBackwardIcon className="vds-icon" />
   </SeekButton>
 );
 const seekForwardButton = (
-  <SeekButton className="vds-button" seconds={10} aria-label="10 წამით წინ">
+  <SeekButton className="vds-button c-player__seek" seconds={10} aria-label="10 წამით წინ">
     <SeekForwardIcon className="vds-icon" />
   </SeekButton>
 );

@@ -53,3 +53,13 @@
 .c-player__frame .vds-poster {
   object-fit: cover;
 }
+
+/* Vidstack's small (touch) layout makes the centre controls group
+   pointer-events:none and only re-enables + vertically offsets the play
+   button. Our custom ±10s seek buttons live in that group too, so match
+   the play button: make them clickable and line them up with play/pause.
+   (The large layout's control bar is already pointer-events:auto.) */
+.vds-video-layout[data-sm] .vds-controls .c-player__seek {
+  pointer-events: auto;
+  transform: translateY(25%);
+}
