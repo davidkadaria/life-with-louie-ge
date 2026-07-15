@@ -42,7 +42,7 @@ export function Hero({ series }: HeroProps) {
         <div className="c-hero__intro">
           <p className="c-tag">ანიმაცია · {series.year_label}</p>
           <h1 className="c-hero__title">
-            ლუის ბავშვობის თბილი ისტორიები, ქართულად
+            ნოსტალგია, რომელიც არ ძველდება
           </h1>
 
           <p className="c-hero__meta">
