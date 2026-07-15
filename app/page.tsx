@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
 import { EpisodeGrid } from "@/components/EpisodeGrid";
 import { ProgressBars } from "@/components/ProgressBars";
-import { getSeries, getEpisodes } from "@/lib/episodes";
-import { posterPath } from "@/lib/posters";
+import { getSeries } from "@/lib/episodes";
+import { seriesJsonLd } from "@/lib/seo";
 
 const series = getSeries();
-const episodes = getEpisodes();
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -14,13 +13,24 @@ export const metadata: Metadata = {
     title: "Life with Louie - ლუი ანდერსონი ქართულად",
     description: series.note_ka,
     url: "/",
-    images: [posterPath(episodes[0].poster, "og", "jpg")],
+    // Project key art (assets/), not an episode still - see also the layout default.
+    images: ["/og.jpg"],
   },
+  twitter: { images: ["/og-twitter.jpg"] },
 };
 
 export default function HomePage() {
   return (
     <div className="o-container">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(seriesJsonLd(series)).replace(
+            /</g,
+            "\\u003c"
+          ),
+        }}
+      />
       <ProgressBars />
       <Hero series={series} />
 

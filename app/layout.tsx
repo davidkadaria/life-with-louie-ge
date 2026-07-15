@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 
 // Global foundation stylesheets - imported once here, in cascade order.
 // Component styles live next to each component (imported by the component).
@@ -27,9 +27,19 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Life with Louie",
     locale: "ka_GE",
+    // Default share card (project key art); episode pages override per episode.
+    images: ["/og.jpg"],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", images: ["/og-twitter.jpg"] },
   robots: { index: true, follow: true },
+};
+
+// Browser UI (address bar) colour, matched to the page background per theme.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4ead6" },
+    { media: "(prefers-color-scheme: dark)", color: "#1f1812" },
+  ],
 };
 
 // Applies the persisted (or system) theme before first paint - no flash.

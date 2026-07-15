@@ -33,3 +33,60 @@ export function videoJsonLd(ep: Episode, series: SeriesData) {
     episodeNumber: ep.num,
   };
 }
+
+/** schema.org TVSeries for the homepage - the top-level entity for the whole site. */
+export function seriesJsonLd(series: SeriesData) {
+  const firstPoster = series.seasons[0]?.episodes[0]?.poster;
+  return {
+    "@context": "https://schema.org",
+    "@type": "TVSeries",
+    name: series.series,
+    alternateName: series.series_ka,
+    url: `${series.site_url}/`,
+    description: series.note_en,
+    inLanguage: "ka",
+    genre: ["Animation", "Comedy", "Family"],
+    numberOfSeasons: series.seasons.length,
+    numberOfEpisodes: series.seasons.reduce(
+      (n, s) => n + s.episodes.length,
+      0
+    ),
+    ...(firstPoster && {
+      image: [`${series.site_url}${posterPath(firstPoster, "og", "jpg")}`],
+    }),
+    containsSeason: series.seasons.map((s) => ({
+      "@type": "TVSeason",
+      seasonNumber: s.season,
+      numberOfEpisodes: s.episodes.length,
+      name: `${series.series} - Season ${s.season}`,
+    })),
+  };
+}
+
+/** schema.org BreadcrumbList for an episode page (Home > Season N > Episode). */
+export function breadcrumbJsonLd(ep: Episode, series: SeriesData) {
+  const seasonAnchor = `se-${String(ep.season).padStart(2, "0")}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "მთავარი",
+        item: `${series.site_url}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: `სეზონი ${ep.season}`,
+        item: `${series.site_url}/#${seasonAnchor}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: ep.title_ka,
+      },
+    ],
+  };
+}

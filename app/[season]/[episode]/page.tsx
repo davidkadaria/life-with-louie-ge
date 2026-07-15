@@ -13,7 +13,7 @@ import {
   getNeighbours,
 } from "@/lib/episodes";
 import { posterPath } from "@/lib/posters";
-import { videoJsonLd } from "@/lib/seo";
+import { videoJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 
 const series = getSeries();
 
@@ -70,13 +70,22 @@ export default async function EpisodePage({
 
   const { prev, next } = getNeighbours(ep);
   const jsonLd = videoJsonLd(ep, series);
+  const crumbs = breadcrumbJsonLd(ep, series);
   const shareUrl = `${series.site_url}/${ep.season_slug}/${ep.episode_slug}/`;
 
   return (
     <div className="o-container">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(crumbs).replace(/</g, "\\u003c"),
+        }}
       />
 
       <WatchStage ep={ep} shareUrl={shareUrl} prev={prev} next={next} />
