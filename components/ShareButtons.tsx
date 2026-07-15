@@ -35,14 +35,15 @@ const platforms = [
         u
       )}&text=${encodeURIComponent(t)}`,
   },
-  {
-    key: "linkedin",
-    label: "LinkedIn-ზე გაზიარება",
-    href: (u: string) =>
-      `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
-        u
-      )}`,
-  },
+  // Temporarily hidden - re-enable to restore the LinkedIn share button.
+  // {
+  //   key: "linkedin",
+  //   label: "LinkedIn-ზე გაზიარება",
+  //   href: (u: string) =>
+  //     `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
+  //       u
+  //     )}`,
+  // },
 ] as const;
 
 /** Social share links (open the platform's own share dialog in a new tab). */

@@ -40,10 +40,3 @@
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-
-/* keep the row compact on small screens: drop the "share:" label */
-@media (max-width: 560px) {
-  .c-share__label {
-    display: none;
-  }
-}

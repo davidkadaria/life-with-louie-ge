@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { WatchStage } from "@/components/WatchStage";
@@ -99,9 +98,6 @@ export default async function EpisodePage({
             სეზონი {ep.season}{" "}
             <span className="u-text-muted">· ეპიზოდები</span>
           </h2>
-          <Link href="/#episodes" className="c-section-head__meta">
-            ყველა სეზონი →
-          </Link>
         </div>
         <ProgressBars />
         <EpisodeStrip
