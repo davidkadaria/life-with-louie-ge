@@ -387,6 +387,19 @@
           "poster": "s03e07"
         },
         {
+          "num": 8,
+          "season_slug": "se-03",
+          "episode_slug": "ep-08",
+          "ia_id": "life-with-louie-s-03-e-08-close-encounters-of-the-louie-kind-georgian-dub-restored-1280x-960",
+          "title_en": "Close Encounters Of The Louie Kind",
+          "title_ka": "შეხვედრა უცხოებთან",
+          "runtime": 1217,
+          "runtime_label": "20:17",
+          "video": "https://archive.org/download/life-with-louie-s-03-e-08-close-encounters-of-the-louie-kind-georgian-dub-restored-1280x-960/Life%20with%20Louie%20-%20S03E08%20-%20Close%20Encounters%20Of%20The%20Louie%20Kind%20%28Georgian%20Dub%29%20%5BRestored%201280x960%5D.mp4",
+          "archive_page": "https://archive.org/details/life-with-louie-s-03-e-08-close-encounters-of-the-louie-kind-georgian-dub-restored-1280x-960",
+          "poster": "s03e08"
+        },
+        {
           "num": 9,
           "season_slug": "se-03",
           "episode_slug": "ep-09",
@@ -424,6 +437,19 @@
           "video": "https://archive.org/download/life-with-louie-s-03-e-11-blinded-by-love-georgian-dub-restored-1280x-960/Life%20with%20Louie%20-%20S03E11%20-%20Blinded%20By%20Love%20%28Georgian%20Dub%29%20%5BRestored%201280x960%5D.mp4",
           "archive_page": "https://archive.org/details/life-with-louie-s-03-e-11-blinded-by-love-georgian-dub-restored-1280x-960",
           "poster": "s03e11"
+        },
+        {
+          "num": 13,
+          "season_slug": "se-03",
+          "episode_slug": "ep-13",
+          "ia_id": "life-with-louie-s-03-e-13-project-mother-s-day-georgian-dub-restored-1280x-960",
+          "title_en": "Project - Mother's Day",
+          "title_ka": "დედის დღე",
+          "runtime": 1216,
+          "runtime_label": "20:16",
+          "video": "https://archive.org/download/life-with-louie-s-03-e-13-project-mother-s-day-georgian-dub-restored-1280x-960/Life%20with%20Louie%20-%20S03E13%20-%20Project%20-%20Mother%27s%20Day%20%28Georgian%20Dub%29%20%5BRestored%201280x960%5D.mp4",
+          "archive_page": "https://archive.org/details/life-with-louie-s-03-e-13-project-mother-s-day-georgian-dub-restored-1280x-960",
+          "poster": "s03e13"
         }
       ]
     }
