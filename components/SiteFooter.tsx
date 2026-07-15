@@ -55,7 +55,17 @@ export function SiteFooter() {
             </svg>
             Website source on GitHub
           </a>
-          <span className="c-footer__year">{years}</span>
+          <span className="c-footer__year">
+            <span
+              className="c-footer__copyleft"
+              role="img"
+              aria-label="Copyleft"
+              title="Copyleft — no rights reserved"
+            >
+              ©
+            </span>
+            {years}
+          </span>
         </div>
       </div>
     </footer>
