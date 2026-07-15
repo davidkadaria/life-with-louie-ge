@@ -36,23 +36,26 @@ export async function generateMetadata({
   if (!ep) return {};
 
   const canonical = `/${ep.season_slug}/${ep.episode_slug}/`;
-  const title = `S0${ep.season}E${String(ep.num).padStart(2, "0")} - ${ep.title_ka}`;
+  // Georgian first, then the English mirror. `absolute` bypasses the layout's
+  // "%s · Life with Louie" template since the show name is already included.
+  const titleGe = `სეზონი ${ep.season}, სერია ${ep.num} - ${ep.title_ka} - ლუი ანდერსონი`;
+  const pageTitle = `${titleGe} | Season ${ep.season}, Episode ${ep.num} - ${ep.title_en} - Life with Louie`;
   const description = `${ep.title_ka} · ${ep.title_en} - Life with Louie (ლუი ანდერსონი), სეზონი ${ep.season}, ეპიზოდი ${ep.num}. ${series.note_ka}`;
 
   return {
-    title,
+    title: { absolute: pageTitle },
     description,
     alternates: { canonical },
     openGraph: {
       type: "video.episode",
-      title,
+      title: titleGe,
       description,
       url: canonical,
       images: [posterPath(ep.poster, "og", "jpg")],
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: titleGe,
       description,
       images: [posterPath(ep.poster, "twitter", "jpg")],
     },

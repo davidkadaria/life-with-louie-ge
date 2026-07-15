@@ -14,8 +14,8 @@ export function videoJsonLd(ep: Episode, series: SeriesData) {
   return {
     "@context": "https://schema.org",
     "@type": "VideoObject",
-    name: `${series.series} - S0${ep.season}E${String(ep.num).padStart(2, "0")} - ${ep.title_en}`,
-    alternateName: ep.title_ka,
+    name: `${ep.title_ka} - ${ep.title_en} - ${series.series} S0${ep.season}E${String(ep.num).padStart(2, "0")}`,
+    alternateName: ep.title_en,
     description: series.note_en,
     thumbnailUrl: [`${series.site_url}${posterPath(ep.poster, "og", "jpg")}`],
     uploadDate: "2026-07-01",
