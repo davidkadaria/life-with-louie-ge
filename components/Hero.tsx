@@ -34,15 +34,16 @@ export function Hero({ series }: HeroProps) {
               height={1500}
               alt="Life with Louie - ლუი ანდერსონი"
               loading="eager"
+              decoding="async"
               fetchPriority="high"
             />
           </picture>
         </div>
 
         <div className="c-hero__intro">
-          <p className="c-tag">ანიმაცია · {series.year_label}</p>
+          {/* <p className="c-tag">ანიმაცია · {series.year_label}</p> */}
           <h1 className="c-hero__title">
-            ნოსტალგია, რომელიც არ ძველდება
+            ამბები, რომლებსაც დრომ ვერაფერი დააკლო
           </h1>
 
           <p className="c-hero__meta">
