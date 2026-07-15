@@ -374,6 +374,19 @@
           "poster": "s03e05"
         },
         {
+          "num": 6,
+          "season_slug": "se-03",
+          "episode_slug": "ep-06",
+          "ia_id": "life-with-louie-s-03-e-06-louie-s-harrowing-halloween-georgian-dub-restored-1280x-960",
+          "title_en": "Louie's Harrowing Halloween",
+          "title_ka": "უიღბლო ჰელოუინი",
+          "runtime": 1197,
+          "runtime_label": "19:57",
+          "video": "https://archive.org/download/life-with-louie-s-03-e-06-louie-s-harrowing-halloween-georgian-dub-restored-1280x-960/Life%20with%20Louie%20-%20S03E06%20-%20Louie%27s%20Harrowing%20Halloween%20%28Georgian%20Dub%29%20%5BRestored%201280x960%5D.mp4",
+          "archive_page": "https://archive.org/details/life-with-louie-s-03-e-06-louie-s-harrowing-halloween-georgian-dub-restored-1280x-960",
+          "poster": "s03e06"
+        },
+        {
           "num": 7,
           "season_slug": "se-03",
           "episode_slug": "ep-07",
