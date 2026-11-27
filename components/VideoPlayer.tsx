@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 
 import "@vidstack/react/player/styles/default/theme.css";
 import "@vidstack/react/player/styles/default/layouts/video.css";
@@ -10,7 +10,10 @@ import {
   MediaProvider,
   Poster as MediaPoster,
   SeekButton,
+  isYouTubeProvider,
+  type MediaErrorDetail,
   type MediaPlayerInstance,
+  type MediaProviderAdapter,
 } from "@vidstack/react";
 import {
   DefaultVideoLayout,
@@ -36,7 +39,10 @@ import { createEpisodeStorage } from "@/lib/mediaStorage";
 import { kaPlayerTranslations } from "@/lib/playerI18n";
 
 export interface PlayerProps {
+  /** direct MP4 on the Internet Archive */
   src: string;
+  /** YouTube video id - when set, the player streams from YouTube instead */
+  youtube?: string;
   poster: string;
   /** label for the poster/aria only - NOT shown in the control bar */
   title: string;
@@ -46,7 +52,17 @@ export interface PlayerProps {
   duration: number;
   /** WebVTT of scrubber-preview thumbnails (sprite `#xywh=` regions) */
   thumbnails?: string;
+  /** start playing straight away (used after an automatic source switch) */
+  autoPlay?: boolean;
+  /**
+   * Called once when this source can't play: a load error, or playback that
+   * was asked for but hasn't started / resumed within STALL_MS.
+   */
+  onFail?: () => void;
 }
+
+/** How long requested playback may stay stuck before the source counts as failed. */
+const STALL_MS = 20_000;
 
 /**
  * Vidstack implementation. Rendered client-only (see Player.tsx). Playback
@@ -54,13 +70,21 @@ export interface PlayerProps {
  * `createEpisodeStorage`, which writes to the same `lwl-progress` store the
  * cards + home button read - so there are no separate tracking listeners here.
  */
+function onProviderChange(provider: MediaProviderAdapter | null) {
+  // Georgian interface language for the YouTube embed.
+  if (isYouTubeProvider(provider)) provider.language = "ka";
+}
+
 export function VideoPlayer({
   src,
+  youtube,
   poster,
   title,
   progressKey,
   duration,
   thumbnails,
+  autoPlay = false,
+  onFail,
 }: PlayerProps) {
   const player = useRef<MediaPlayerInstance>(null);
   const storage = useMemo(
@@ -68,14 +92,75 @@ export function VideoPlayer({
     [progressKey, duration]
   );
 
+  // ---- failure watchdog (only when there is another source to fall back to) ----
+  const stallTimer = useRef<number | undefined>(undefined);
+  const failed = useRef(false);
+
+  function disarm() {
+    window.clearTimeout(stallTimer.current);
+  }
+  function fail() {
+    if (failed.current || !onFail) return;
+    failed.current = true;
+    disarm();
+    onFail();
+  }
+  /** (Re)start the countdown; `playing` / `pause` cancel it. */
+  function arm() {
+    if (failed.current || !onFail) return;
+    disarm();
+    stallTimer.current = window.setTimeout(fail, STALL_MS);
+  }
+  function onError(detail: MediaErrorDetail) {
+    // code 1 = the load was aborted on purpose (e.g. source change) - not a failure
+    if (detail.code !== 1) fail();
+  }
+  function onWaiting() {
+    // buffering mid-playback; ignore buffering while paused (e.g. a paused seek)
+    if (player.current && !player.current.paused) arm();
+  }
+
+  useEffect(() => {
+    // An auto-started player gets no play request event, so start the countdown here.
+    if (autoPlay) arm();
+
+    // A file that can't be fetched (404, network down) raises `error` on the
+    // <source> / <video> element only: it doesn't bubble and the player doesn't
+    // re-emit it, so catch it in the capture phase on the player root.
+    const root = player.current?.el;
+    const onNativeError = (e: Event) => {
+      const t = e.target;
+      if (t instanceof HTMLSourceElement || t instanceof HTMLVideoElement) fail();
+    };
+    root?.addEventListener("error", onNativeError, true);
+
+    return () => {
+      root?.removeEventListener("error", onNativeError, true);
+      disarm();
+    };
+    // mount-only: the player is re-created (keyed) whenever the source changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <MediaPlayer
       ref={player}
-      className="c-player__frame"
-      src={{ src, type: "video/mp4" }}
+      className={
+        youtube ? "c-player__frame c-player__frame--youtube" : "c-player__frame"
+      }
+      // Both sources share this player (same controls, same resume store).
+      src={youtube ? `youtube/${youtube}` : { src, type: "video/mp4" }}
+      onProviderChange={onProviderChange}
       poster={poster}
       playsInline
-      load="play"
+      autoPlay={autoPlay}
+      // "play" = nothing is fetched until the viewer presses play
+      load={autoPlay ? "eager" : "play"}
+      onMediaPlayRequest={arm}
+      onWaiting={onWaiting}
+      onPlaying={disarm}
+      onPause={disarm}
+      onError={onError}
       posterLoad="eager"
       // No `title` prop → the control bar shows no title (by request). The player
       // element fills the full .c-player container; the video CONTENT is

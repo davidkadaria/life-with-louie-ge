@@ -12,6 +12,7 @@ export interface Episode {
   runtime_label: string;
   video: string;
   archive_page: string;
+  youtube?: string; // YouTube video id (alternative source)
   poster: string; // master base name, e.g. "s01e01"
 }
 

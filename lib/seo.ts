@@ -1,6 +1,38 @@
 import type { Episode, SeriesData } from "@/lib/episodes";
 import { posterPath } from "@/lib/posters";
 
+export const SITE_NAME = "Life with Louie";
+export const SITE_TITLE = "Life with Louie - ლუი ანდერსონი ქართულად";
+/** The project's YouTube channel (second home of every episode). */
+export const YOUTUBE_CHANNEL = "https://www.youtube.com/@donquixote-ge";
+
+/**
+ * Open Graph fields every page shares. Next.js replaces (does not deep-merge)
+ * `openGraph` when a page sets its own, so pages spread this in explicitly.
+ */
+export const baseOpenGraph = {
+  siteName: SITE_NAME,
+  locale: "ka_GE",
+} as const;
+
+export function youtubeEmbedUrl(id: string): string {
+  return `https://www.youtube-nocookie.com/embed/${id}`;
+}
+
+export function youtubeWatchUrl(id: string): string {
+  return `https://www.youtube.com/watch?v=${id}`;
+}
+
+/** Meta description for an episode page - kept short (~150 chars). */
+export function episodeDescription(ep: Episode): string {
+  return `${ep.title_ka} (${ep.title_en}) - ლუი ანდერსონი, სეზონი ${ep.season}, სერია ${ep.num}. უყურე ონლაინ, ქართულად.`;
+}
+
+/** Alt text for an episode's share image / poster. */
+export function episodeImageAlt(ep: Episode): string {
+  return `კადრი ეპიზოდიდან „${ep.title_ka}“ - ლუი ანდერსონი, სეზონი ${ep.season}, სერია ${ep.num}`;
+}
+
 /** ISO 8601 duration, e.g. 1223s -> "PT20M23S". */
 export function isoDuration(seconds: number): string {
   const m = Math.floor(seconds / 60);
@@ -16,12 +48,18 @@ export function videoJsonLd(ep: Episode, series: SeriesData) {
     "@type": "VideoObject",
     name: `${ep.title_ka} - ${ep.title_en} - ${series.series} S0${ep.season}E${String(ep.num).padStart(2, "0")}`,
     alternateName: ep.title_en,
-    description: series.note_en,
-    thumbnailUrl: [`${series.site_url}${posterPath(ep.poster, "og", "jpg")}`],
+    description: episodeDescription(ep),
+    url,
+    thumbnailUrl: [
+      `${series.site_url}${posterPath(ep.poster, "og", "jpg")}`,
+      `${series.site_url}${posterPath(ep.poster, "still", "jpg")}`,
+    ],
     uploadDate: "2026-07-01",
     duration: isoDuration(ep.runtime),
     contentUrl: ep.video,
-    embedUrl: url,
+    // The embeddable player is the YouTube one; fall back to the page itself.
+    embedUrl: ep.youtube ? youtubeEmbedUrl(ep.youtube) : url,
+    ...(ep.youtube && { sameAs: [youtubeWatchUrl(ep.youtube)] }),
     inLanguage: "ka",
     isFamilyFriendly: true,
     partOfSeries: {
@@ -31,6 +69,37 @@ export function videoJsonLd(ep: Episode, series: SeriesData) {
     },
     partOfSeason: { "@type": "TVSeason", seasonNumber: ep.season },
     episodeNumber: ep.num,
+  };
+}
+
+/**
+ * schema.org WebSite + Organization for the homepage: names the site for
+ * search results and ties it to the YouTube channel.
+ */
+export function siteJsonLd(series: SeriesData) {
+  const home = `${series.site_url}/`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${home}#website`,
+        url: home,
+        name: SITE_NAME,
+        alternateName: series.series_ka,
+        description: series.note_ka,
+        inLanguage: "ka",
+        publisher: { "@id": `${home}#organization` },
+      },
+      {
+        "@type": "Organization",
+        "@id": `${home}#organization`,
+        name: SITE_NAME,
+        url: home,
+        logo: `${series.site_url}/icon-512.png`,
+        sameAs: [YOUTUBE_CHANNEL],
+      },
+    ],
   };
 }
 

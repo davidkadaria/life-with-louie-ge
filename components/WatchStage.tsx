@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Player } from "@/components/Player";
+import { SourcePlayer } from "@/components/SourcePlayer";
 import { ShareButtons } from "@/components/ShareButtons";
 import { episodeHref, type Episode } from "@/lib/episodes";
 import { posterPath } from "@/lib/posters";
@@ -55,16 +55,18 @@ export function WatchStage({ ep, shareUrl, prev, next }: WatchStageProps) {
         <ShareButtons url={shareUrl} title={`${ep.title_ka} - ${ep.title_en}`} />
       </header>
 
-      <div className="c-player">
-        <Player
-          src={ep.video}
-          poster={posterPath(ep.poster, "still", "jpg")}
-          title={`${ep.title_ka} - ${ep.title_en}`}
-          progressKey={episodeHref(ep)}
-          duration={ep.runtime}
-          thumbnails={`/thumbnails/${ep.poster}/thumbnails.vtt`}
-        />
-      </div>
+      <SourcePlayer
+        // per-episode instance: an automatic source fallback must not leak
+        // into the next episode on client-side navigation
+        key={episodeHref(ep)}
+        src={ep.video}
+        youtube={ep.youtube}
+        poster={posterPath(ep.poster, "still", "jpg")}
+        title={`${ep.title_ka} - ${ep.title_en}`}
+        progressKey={episodeHref(ep)}
+        duration={ep.runtime}
+        thumbnails={`/thumbnails/${ep.poster}/thumbnails.vtt`}
+      />
 
       <nav className="c-stage__nav" aria-label="ეპიზოდებს შორის ნავიგაცია">
         {prev ? (

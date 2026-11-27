@@ -12,31 +12,51 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Analytics } from "@/components/Analytics";
 import { getSeries } from "@/lib/episodes";
+import { SITE_NAME, SITE_TITLE, baseOpenGraph } from "@/lib/seo";
 
 const series = getSeries();
 
 export const metadata: Metadata = {
   metadataBase: new URL(series.site_url),
   title: {
-    default: "Life with Louie - ლუი ანდერსონი ქართულად",
+    default: SITE_TITLE,
     template: "%s · Life with Louie",
   },
   description: series.note_ka,
-  applicationName: "Life with Louie",
+  applicationName: SITE_NAME,
+  // Home-screen title on iOS (the manifest covers Android / desktop).
+  appleWebApp: { title: SITE_NAME },
+  // No phone numbers / addresses on the site - stop iOS auto-linking digits.
+  formatDetection: { telephone: false, address: false, email: false },
   openGraph: {
+    ...baseOpenGraph,
     type: "website",
-    siteName: "Life with Louie",
-    locale: "ka_GE",
     // Default share card (project key art); episode pages override per episode.
-    images: ["/og.jpg"],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: SITE_TITLE }],
   },
-  twitter: { card: "summary_large_image", images: ["/og-twitter.jpg"] },
-  robots: { index: true, follow: true },
+  twitter: {
+    card: "summary_large_image",
+    images: [{ url: "/og-twitter.jpg", alt: SITE_TITLE }],
+  },
+  // Let Google show full-size image / video previews and untruncated snippets.
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+      "max-snippet": -1,
+    },
+  },
   verification: { google: "rPSi1dcjtPwMoj3wBXSyObVvdGEE2bXTlBvBx4sA9Bo" },
 };
 
 // Browser UI (address bar) colour, matched to the page background per theme.
 export const viewport: Viewport = {
+  // Both themes are supported - native form controls / scrollbars follow suit.
+  colorScheme: "light dark",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f4ead6" },
     { media: "(prefers-color-scheme: dark)", color: "#1f1812" },

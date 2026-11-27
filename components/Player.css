@@ -63,3 +63,27 @@
   pointer-events: auto;
   transform: translateY(25%);
 }
+
+/* YouTube source. Vidstack hides YouTube's own chrome by making the iframe
+   1000% tall and showing only its middle, which is correct only when the
+   provider box has the VIDEO's ratio - in our wider box it would crop the top
+   and bottom of the 4:3 picture. So size the provider to the largest centred
+   4:3 box that fits the player (container units = the player element). */
+.c-player .c-player__frame--youtube {
+  container-type: size;
+}
+
+.c-player__frame--youtube [data-media-provider] {
+  inset: 50% auto auto 50%;
+  width: min(100cqw, 100cqh * 4 / 3);
+  height: min(100cqh, 100cqw * 3 / 4);
+  transform: translate(-50%, -50%);
+}
+
+/* No title in the control bar (by request). The YouTube source reports its
+   own video title, which the layout would otherwise print here. Hidden with
+   `visibility` (not `display`): the element is also the flex spacer that
+   pushes the settings / fullscreen buttons to the right edge. */
+.c-player__frame .vds-chapter-title {
+  visibility: hidden;
+}

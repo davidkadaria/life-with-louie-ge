@@ -3,20 +3,30 @@ import { Hero } from "@/components/Hero";
 import { EpisodeGrid } from "@/components/EpisodeGrid";
 import { ProgressBars } from "@/components/ProgressBars";
 import { getSeries } from "@/lib/episodes";
-import { seriesJsonLd } from "@/lib/seo";
+import {
+  SITE_TITLE,
+  baseOpenGraph,
+  seriesJsonLd,
+  siteJsonLd,
+} from "@/lib/seo";
 
 const series = getSeries();
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Life with Louie - ლუი ანდერსონი ქართულად",
+    ...baseOpenGraph,
+    type: "website",
+    title: SITE_TITLE,
     description: series.note_ka,
     url: "/",
     // Project key art (assets/), not an episode still - see also the layout default.
-    images: ["/og.jpg"],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: SITE_TITLE }],
   },
-  twitter: { images: ["/og-twitter.jpg"] },
+  twitter: {
+    card: "summary_large_image",
+    images: [{ url: "/og-twitter.jpg", alt: SITE_TITLE }],
+  },
 };
 
 export default function HomePage() {
@@ -29,6 +39,12 @@ export default function HomePage() {
             /</g,
             "\\u003c"
           ),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(siteJsonLd(series)).replace(/</g, "\\u003c"),
         }}
       />
       <ProgressBars />

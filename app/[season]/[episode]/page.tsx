@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { preconnect, prefetchDNS } from "react-dom";
 
 import { WatchStage } from "@/components/WatchStage";
 import { EpisodeStrip } from "@/components/EpisodeStrip";
@@ -10,9 +11,17 @@ import {
   getEpisodes,
   getEpisode,
   getNeighbours,
+  episodeHref,
 } from "@/lib/episodes";
-import { posterPath } from "@/lib/posters";
-import { videoJsonLd, breadcrumbJsonLd } from "@/lib/seo";
+import { POSTER_VARIANTS, posterPath } from "@/lib/posters";
+import {
+  baseOpenGraph,
+  breadcrumbJsonLd,
+  episodeDescription,
+  episodeImageAlt,
+  videoJsonLd,
+  youtubeEmbedUrl,
+} from "@/lib/seo";
 
 const series = getSeries();
 
@@ -39,24 +48,51 @@ export async function generateMetadata({
   // "%s · Life with Louie" template since the show name is already included.
   const titleGe = `სეზონი ${ep.season}, სერია ${ep.num} - ${ep.title_ka} - ლუი ანდერსონი`;
   const pageTitle = `${titleGe} | Season ${ep.season}, Episode ${ep.num} - ${ep.title_en} - Life with Louie`;
-  const description = `${ep.title_ka} · ${ep.title_en} - Life with Louie (ლუი ანდერსონი), სეზონი ${ep.season}, ეპიზოდი ${ep.num}. ${series.note_ka}`;
+  const description = episodeDescription(ep);
+  const imageAlt = episodeImageAlt(ep);
+  const { prev, next } = getNeighbours(ep);
 
   return {
     title: { absolute: pageTitle },
     description,
     alternates: { canonical },
+    // rel=prev / rel=next: the episodes form one ordered series.
+    pagination: {
+      previous: prev ? episodeHref(prev) : null,
+      next: next ? episodeHref(next) : null,
+    },
     openGraph: {
+      ...baseOpenGraph,
       type: "video.episode",
       title: titleGe,
       description,
       url: canonical,
-      images: [posterPath(ep.poster, "og", "jpg")],
+      duration: ep.runtime,
+      series: `${series.site_url}/`,
+      images: [
+        {
+          url: posterPath(ep.poster, "og", "jpg"),
+          width: POSTER_VARIANTS.og.w,
+          height: POSTER_VARIANTS.og.h,
+          alt: imageAlt,
+        },
+      ],
+      ...(ep.youtube && {
+        videos: [
+          {
+            url: youtubeEmbedUrl(ep.youtube),
+            type: "text/html",
+            width: 1280,
+            height: 960,
+          },
+        ],
+      }),
     },
     twitter: {
       card: "summary_large_image",
       title: titleGe,
       description,
-      images: [posterPath(ep.poster, "twitter", "jpg")],
+      images: [{ url: posterPath(ep.poster, "twitter", "jpg"), alt: imageAlt }],
     },
   };
 }
@@ -69,6 +105,11 @@ export default async function EpisodePage({
   const { season, episode } = await params;
   const ep = getEpisode(season, episode);
   if (!ep) notFound();
+
+  // Resource hints: open the connection to the default video source early and
+  // resolve the alternative one, so pressing play starts sooner.
+  preconnect("https://archive.org");
+  if (ep.youtube) prefetchDNS("https://www.youtube-nocookie.com");
 
   const { prev, next } = getNeighbours(ep);
   const jsonLd = videoJsonLd(ep, series);
